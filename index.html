@@ -153,8 +153,28 @@
       }
 
       main {
-        padding-bottom: max(2.5rem, env(safe-area-inset-bottom)) !important;
+        padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
       }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #crpe-read-progress-wrap {
+      height: 3px;
+      width: 100%;
+      background: transparent;
+    }
+
+    #crpe-read-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #14532D, #D97706);
+      transition: width 0.1s linear;
+    }
+
+    .mobile-safe-bottom {
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
     }
 
     /* Mode grande taille de lecture */
@@ -186,84 +206,72 @@
 <body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-stone-900">
 
   <!-- ===================================================================== -->
-  <!-- EN-TÊTE ÉDITORIAL LUMINEUX & NAVIGATION ÉPURÉE                        -->
+  <!-- EN-TÊTE COMPACT MOBILE-FIRST (56px sur iPhone)                        -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6E0D4]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Ligne supérieure : Identité + Compte à rebours -->
-      <div class="py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <div class="flex items-center gap-3.5">
-          <div class="w-11 h-11 rounded-2xl bg-[#14532D] text-amber-200 flex items-center justify-center font-serif-title font-bold text-xl shadow-sm shrink-0">
-            C
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/60">
-                Session 2027 • 3e Concours
-              </span>
-              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-200/70 text-stone-700">
-                Programme Cycle 4 • HG-EMC · Arts · Anglais B2
-              </span>
-            </div>
-            <h1 class="font-serif-title text-lg sm:text-xl font-bold text-stone-900 tracking-tight mt-0.5">
-              L'Atelier CRPE 2027 — Carnet d'Étude, Fiches Maîtresses & Annales Officielles
-            </h1>
-          </div>
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2.5">
+      <!-- Identité compacte -->
+      <button onclick="switchTab('dashboard')" class="flex items-center gap-2.5 text-left shrink-0 group">
+        <div class="w-9 h-9 rounded-xl bg-[#14532D] text-amber-200 flex items-center justify-center font-serif-title font-bold text-lg shadow-xs shrink-0">
+          C
         </div>
-
-        <!-- Compte à rebours raffiné -->
-        <div class="hidden sm:flex items-center gap-3 bg-white border border-[#E6E0D4] rounded-2xl px-4 py-2 shadow-2xs self-start md:self-auto">
-          <div class="pr-2 border-r border-stone-200">
-            <div class="text-[10px] uppercase tracking-wider font-extrabold text-stone-400">Écrits officiels</div>
-            <div class="text-xs font-extrabold text-[#14532D]">30 & 31 Mars 2027</div>
+        <div class="leading-tight">
+          <div class="font-serif-title font-bold text-sm sm:text-base text-stone-900 tracking-tight">
+            <span class="lg:hidden">CRPE 2027</span>
+            <span class="hidden lg:inline">L'Atelier CRPE</span>
           </div>
-          <div class="flex items-center gap-2.5 text-center">
-            <div>
-              <span id="cd-days" class="font-serif-title text-base sm:text-lg font-bold text-stone-900">--</span>
-              <span class="text-[10px] font-bold uppercase text-stone-400 block -mt-1">Jours</span>
-            </div>
-            <span class="text-stone-300 font-bold">:</span>
-            <div>
-              <span id="cd-hours" class="font-serif-title text-base sm:text-lg font-bold text-stone-900">--</span>
-              <span class="text-[10px] font-bold uppercase text-stone-400 block -mt-1">Heures</span>
-            </div>
-            <span class="text-stone-300 font-bold">:</span>
-            <div>
-              <span id="cd-mins" class="font-serif-title text-base sm:text-lg font-bold text-stone-900">--</span>
-              <span class="text-[10px] font-bold uppercase text-stone-400 block -mt-1">Min</span>
-            </div>
-          </div>
+          <div class="text-[10px] font-bold text-[#14532D] tracking-wide">3e Concours</div>
         </div>
-      </div>
+      </button>
 
-      <!-- Barre d'onglets (6 onglets clairs) -->
-      <nav class="flex overflow-x-auto gap-1.5 py-2 border-t border-[#ECE7DC] no-scrollbar">
-        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
-          <span>📊</span> Tableau de bord
+      <!-- Navigation Desktop (hidden sur mobile, remplacée par la barre basse iOS) -->
+      <nav class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <span>📊</span> Accueil
         </button>
-        <button onclick="switchTab('fiches')" id="nav-fiches" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
-          <span>📖</span> Fiches de cours (19)
+        <button onclick="switchTab('fiches')" id="nav-fiches" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <span>📖</span> Fiches (19)
         </button>
-        <button onclick="switchTab('annales')" id="nav-annales" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
-          <span>📜</span> Annales & Sujets Zéro 2027 (6)
+        <button onclick="switchTab('annales')" id="nav-annales" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <span>📜</span> Annales (6)
         </button>
-        <button onclick="switchTab('chrono')" id="nav-chrono" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
-          <span>🏛️</span> Frise Histoire & Arts
+        <button onclick="switchTab('chrono')" id="nav-chrono" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <span>🏛️</span> Frise
         </button>
-        <button onclick="switchTab('entrainement')" id="nav-entrainement" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
-          <span>🗂️</span> Flashcards (165) & QCM (95)
+        <button onclick="switchTab('entrainement')" id="nav-entrainement" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <span>🗂️</span> Quiz & Cartes
         </button>
-        <button onclick="switchTab('simulateur')" id="nav-simulateur" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
-          <span>🎙️</span> Simulateur & Oral 2
+        <button onclick="switchTab('simulateur')" id="nav-simulateur" class="px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shrink-0">
+          <span>🎙️</span> Oral & Simu
         </button>
       </nav>
+
+      <!-- Droite : compte à rebours compact + bouton iPhone -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Mobile & medium pill -->
+        <div class="xl:hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border border-[#E6E0D4] text-[11px] font-extrabold text-[#14532D] shadow-2xs">
+          <span>Écrits</span>
+          <span class="text-stone-900">J-<span id="cd-days-mobile">--</span></span>
+        </div>
+        <!-- Large desktop full countdown -->
+        <div class="hidden xl:flex items-center gap-2.5 bg-white border border-[#E6E0D4] rounded-full px-3.5 py-1 text-[11px] shadow-2xs">
+          <span class="font-extrabold text-[#14532D]">30 Mars</span>
+          <span class="text-stone-300">•</span>
+          <span class="font-bold text-stone-800"><span id="cd-days">--</span>j <span id="cd-hours">--</span>h <span id="cd-mins">--</span>m</span>
+        </div>
+        <button onclick="openInstallCrpeModal()" title="Installer sur iPhone"
+          class="w-9 h-9 rounded-xl bg-white border border-[#E6E0D4] hover:bg-stone-50 text-stone-700 flex items-center justify-center transition shadow-2xs">
+          <i data-lucide="smartphone" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
+    <div id="crpe-read-progress-wrap" class="hidden"><div id="crpe-read-progress-bar"></div></div>
   </header>
 
   <!-- ===================================================================== -->
   <!-- CONTENU PRINCIPAL                                                     -->
   <!-- ===================================================================== -->
-  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+  <main class="max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-8 md:pb-12 flex-1">
 
     <!-- =================================================================== -->
     <!-- ONGLET 1 : TABLEAU DE BORD                                          -->
@@ -271,76 +279,76 @@
     <section id="tab-dashboard" class="space-y-8">
 
       <!-- Carte d'accueil éditoriale -->
-      <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F5EFE4] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2.5 max-w-2xl">
-          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#14532D] bg-emerald-950/5 border border-emerald-800/15 px-3 py-1 rounded-full">
-            <span>🌿</span> Parcours 3e Concours Verrouillé • Réforme 2027 (320 Points)
+      <div class="paper-card rounded-3xl p-5 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F5EFE4] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-[#14532D] bg-emerald-950/5 border border-emerald-800/15 px-3 py-1 rounded-full">
+            <span>🌿</span> 3e Concours • Réforme 2027
           </div>
-          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
-            Bienvenue dans ton Atelier de Préparation CRPE 2027
+          <h2 class="font-serif-title text-xl sm:text-3xl font-bold text-stone-900 leading-tight">
+            Bienvenue dans ton Atelier CRPE 2027
           </h2>
-          <p class="text-sm sm:text-[15px] text-stone-600 leading-relaxed">
-            Retrouve tes <strong>6 fiches maîtresses exhaustives</strong> (dont ta fiche <em>Arts</em> synchronisée mot pour mot et ta fiche <em>Maths</em> expliquée pas à pas), les <strong>6 Sujets Zéro & Annales officielles corrigées</strong> (<em>Devenir Enseignant</em>), ainsi que tes <strong>165 flashcards</strong> et <strong>95 QCM</strong>.
+          <p class="text-xs sm:text-[15px] text-stone-600 leading-relaxed">
+            Tes <strong>19 fiches</strong> (6 maîtresses), <strong>6 annales officielles corrigées</strong>, <strong>165 flashcards</strong>, <strong>100 QCM</strong> et <strong>8 simulations chronométrées</strong>.
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button onclick="switchTab('fiches')" class="px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition">
-            <span>📖</span> Lire les Fiches
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="resumeActiveFiche()" class="min-h-[42px] px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition">
+            <span>📖</span> Reprendre ma fiche
           </button>
-          <button onclick="switchTab('annales')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
-            <span>📜</span> Sujets Zéro 2027
+          <button onclick="switchTab('annales')" class="min-h-[42px] px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
+            <span>📜</span> Annales 2027
           </button>
-          <button onclick="exportDataJSON()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-[#D6CFC2] text-xs font-bold flex items-center gap-1.5 transition">
-            <span>⬇️</span> Sauvegarder
+          <button onclick="exportDataJSON()" class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-[#D6CFC2] text-xs font-bold flex items-center gap-1.5 transition" title="Sauvegarder JSON">
+            <span>⬇️</span><span class="hidden sm:inline"> Sauvegarder</span>
           </button>
-          <label class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-[#D6CFC2] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
-            <span>⬆️</span> Importer
+          <label class="min-h-[42px] px-3 py-2 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-[#D6CFC2] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition" title="Importer JSON">
+            <span>⬆️</span><span class="hidden sm:inline"> Importer</span>
             <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
           </label>
-          <button onclick="resetAllData()" class="px-3 py-2.5 rounded-xl text-stone-400 hover:text-rose-700 hover:bg-rose-50 text-xs font-semibold transition" title="Réinitialiser la progression">
+          <button onclick="resetAllData()" class="min-h-[42px] px-3 py-2 rounded-xl text-stone-400 hover:text-rose-700 hover:bg-rose-50 text-xs font-semibold transition" title="Réinitialiser la progression">
             ↺
           </button>
         </div>
       </div>
 
-      <!-- 3 Cartes KPI de Maîtrise -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="paper-card rounded-3xl p-6 flex items-center justify-between">
+      <!-- 3 Cartes KPI de Maîtrise (sur 1 seule ligne sur iPhone !) -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-5">
+        <div class="paper-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
-              ✔ Maîtrisé / Acquis
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+              ✔ Acquis
             </span>
-            <div id="kpi-acquis" class="font-serif-title text-4xl font-bold text-emerald-700 mt-3">0</div>
-            <p class="text-xs text-stone-500 mt-1">Fiches, flashcards et QCM validés</p>
+            <div id="kpi-acquis" class="font-serif-title text-2xl sm:text-4xl font-bold text-emerald-700 mt-1.5 sm:mt-3">0</div>
+            <p class="hidden sm:block text-xs text-stone-500 mt-1">Fiches, flashcards et QCM validés</p>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center text-xl">
+          <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 items-center justify-center text-xl">
             ★
           </div>
         </div>
 
-        <div class="paper-card rounded-3xl p-6 flex items-center justify-between">
+        <div class="paper-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
-              ⏳ En consolidation
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+              ⏳ En cours
             </span>
-            <div id="kpi-encours" class="font-serif-title text-4xl font-bold text-amber-700 mt-3">0</div>
-            <p class="text-xs text-stone-500 mt-1">Notions en cours d'appropriation</p>
+            <div id="kpi-encours" class="font-serif-title text-2xl sm:text-4xl font-bold text-amber-700 mt-1.5 sm:mt-3">0</div>
+            <p class="hidden sm:block text-xs text-stone-500 mt-1">Notions en cours d'appropriation</p>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center text-xl">
+          <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-700 items-center justify-center text-xl">
             ⚡
           </div>
         </div>
 
-        <div class="paper-card rounded-3xl p-6 flex items-center justify-between">
+        <div class="paper-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">
-              🔁 À retravailler
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-rose-800 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">
+              🔁 À revoir
             </span>
-            <div id="kpi-arevoir" class="font-serif-title text-4xl font-bold text-rose-700 mt-3">0</div>
-            <p class="text-xs text-stone-500 mt-1">Points prioritaires pour ta prochaine session</p>
+            <div id="kpi-arevoir" class="font-serif-title text-2xl sm:text-4xl font-bold text-rose-700 mt-1.5 sm:mt-3">0</div>
+            <p class="hidden sm:block text-xs text-stone-500 mt-1">Points prioritaires pour ta prochaine session</p>
           </div>
-          <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200/70 text-rose-700 flex items-center justify-center text-xl">
+          <div class="hidden sm:flex w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200/70 text-rose-700 items-center justify-center text-xl">
             🎯
           </div>
         </div>
@@ -374,19 +382,19 @@
     <!-- =================================================================== -->
     <!-- ONGLET 2 : LECTEUR DE FICHES ÉDITORIAL                              -->
     <!-- =================================================================== -->
-    <section id="tab-fiches" class="hidden space-y-6">
+    <section id="tab-fiches" class="hidden space-y-4 sm:space-y-6">
 
-      <!-- Barre d'outils du Lecteur -->
-      <div class="paper-card rounded-3xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-1.5" id="fiche-subj-buttons">
-            <button onclick="filterFiches('ALL')" data-f="ALL" class="f-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition">Toutes (19)</button>
-            <button onclick="filterFiches('Francais')" data-f="Francais" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">📕 Français</button>
-            <button onclick="filterFiches('Maths')" data-f="Maths" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">📘 Mathématiques</button>
-            <button onclick="filterFiches('HG_EMC')" data-f="HG_EMC" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">📙 Histoire-Géo-EMC</button>
-            <button onclick="filterFiches('Arts')" data-f="Arts" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">🎨 Arts & Musique</button>
-            <button onclick="filterFiches('Anglais')" data-f="Anglais" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">🇬🇧 Anglais B2</button>
-            <button onclick="filterFiches('Oraux')" data-f="Oraux" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">🎙️ Oraux 1 & 2</button>
+      <!-- Barre d'outils du Lecteur (1 ligne scrollable sur mobile) -->
+      <div class="paper-card rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          <div class="flex overflow-x-auto no-scrollbar gap-1.5 pb-0.5" id="fiche-subj-buttons">
+            <button onclick="filterFiches('ALL')" data-f="ALL" class="f-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition shrink-0">Toutes (19)</button>
+            <button onclick="filterFiches('Francais')" data-f="Francais" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">📕 Français</button>
+            <button onclick="filterFiches('Maths')" data-f="Maths" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">📘 Maths</button>
+            <button onclick="filterFiches('HG_EMC')" data-f="HG_EMC" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">📙 HG-EMC</button>
+            <button onclick="filterFiches('Arts')" data-f="Arts" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">🎨 Arts</button>
+            <button onclick="filterFiches('Anglais')" data-f="Anglais" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">🇬🇧 Anglais</button>
+            <button onclick="filterFiches('Oraux')" data-f="Oraux" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition shrink-0">🎙️ Oraux</button>
           </div>
 
           <div class="flex items-center gap-2 shrink-0">
@@ -394,8 +402,8 @@
               <input id="fiche-search-input" type="text" oninput="renderFichesTab()" placeholder="Rechercher une notion..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-[#FAF7F2] text-xs text-stone-800 focus:outline-none focus:border-[#14532D]" />
               <span class="absolute left-2.5 top-2 text-stone-400 text-xs">🔍</span>
             </div>
-            <button onclick="toggleReaderFontSize()" id="btn-font-size" class="px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition" title="Agrandir ou réduire la taille du texte">
-              Aa Confort+
+            <button onclick="toggleReaderFontSize()" id="btn-font-size" class="px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition shrink-0" title="Agrandir ou réduire la taille du texte">
+              Aa+
             </button>
             <button onclick="toggleSidebarExpand()" id="btn-zen-mode" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition">
               <span>↔</span> Pleine largeur
@@ -404,13 +412,26 @@
         </div>
       </div>
 
+      <!-- Bouton tiroir mobile pour choisir une fiche sans scroller -->
+      <button onclick="toggleMobileFicheDrawer()" id="btn-mobile-fiche-drawer"
+        class="lg:hidden w-full paper-card rounded-2xl px-4 py-3 flex items-center justify-between gap-2 text-left min-h-[48px] border border-[#D6CFC2]">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm">📖</span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#14532D]">Changer de fiche (<span id="mobile-fiche-count">19</span>)</div>
+            <div id="mobile-fiche-current" class="text-xs font-bold text-stone-900 truncate">Chargement…</div>
+          </div>
+        </div>
+        <span id="mobile-fiche-chevron" class="text-stone-500 text-sm shrink-0">▾</span>
+      </button>
+
       <!-- Grille Sommaire Latéral + Page de Lecture -->
-      <div id="fiches-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <aside id="fiches-sidebar-wrap" class="lg:col-span-4 lg:sticky lg:top-32 max-h-56 lg:max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 space-y-2.5">
+      <div id="fiches-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
+        <aside id="fiches-sidebar-wrap" class="hidden lg:block lg:col-span-4 lg:sticky lg:top-20 max-h-72 lg:max-h-[calc(100vh-6rem)] overflow-y-auto pr-1 space-y-2.5">
           <div id="fiches-sidebar" class="space-y-2.5"></div>
         </aside>
 
-        <article id="fiche-reader" class="lg:col-span-8 paper-card rounded-3xl p-6 sm:p-10 space-y-8"></article>
+        <article id="fiche-reader" class="lg:col-span-8 paper-card rounded-3xl p-4 sm:p-9 space-y-7"></article>
       </div>
     </section>
 
@@ -471,78 +492,83 @@
     <!-- ONGLET 5 : FLASHCARDS (165) & QUIZ QCM (95)                         -->
     <!-- =================================================================== -->
     <section id="tab-entrainement" class="hidden space-y-6">
-      <div class="paper-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <button onclick="switchPracticeMode('fc')" id="btn-mode-fc" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
-            🗂️ 165 Flashcards Actives
-          </button>
-          <button onclick="switchPracticeMode('qcm')" id="btn-mode-qcm" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
-            ⏱️ 95 QCM Chronométrés
+      <div class="paper-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <button onclick="switchPracticeMode('fc')" id="btn-mode-fc" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition">
+              🗂️ 165 Cartes
+            </button>
+            <button onclick="switchPracticeMode('qcm')" id="btn-mode-qcm" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
+              ⏱️ 100 QCM
+            </button>
+          </div>
+          <button onclick="toggleOnlyReview()" id="btn-only-review"
+            class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold border border-[#D6CFC2] bg-white text-stone-700 hover:bg-rose-50 transition">
+            🔁 À revoir uniquement
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center gap-1.5" id="practice-subj-filters">
-          <button onclick="setTrainingSubj('ALL')" data-ts="ALL" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-extrabold">Toutes</button>
-          <button onclick="setTrainingSubj('Francais')" data-ts="Francais" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Français</button>
-          <button onclick="setTrainingSubj('Maths')" data-ts="Maths" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Maths</button>
-          <button onclick="setTrainingSubj('HG_EMC')" data-ts="HG_EMC" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">HG-EMC</button>
-          <button onclick="setTrainingSubj('Arts')" data-ts="Arts" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Arts</button>
-          <button onclick="setTrainingSubj('Anglais')" data-ts="Anglais" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Anglais B2</button>
-          <button onclick="setTrainingSubj('Oraux')" data-ts="Oraux" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Oraux & CSE</button>
+        <div class="flex overflow-x-auto no-scrollbar items-center gap-1.5 pb-0.5" id="practice-subj-filters">
+          <button onclick="setTrainingSubj('ALL')" data-ts="ALL" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0">Toutes</button>
+          <button onclick="setTrainingSubj('Francais')" data-ts="Francais" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">Français</button>
+          <button onclick="setTrainingSubj('Maths')" data-ts="Maths" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">Maths</button>
+          <button onclick="setTrainingSubj('HG_EMC')" data-ts="HG_EMC" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">HG-EMC</button>
+          <button onclick="setTrainingSubj('Arts')" data-ts="Arts" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">Arts</button>
+          <button onclick="setTrainingSubj('Anglais')" data-ts="Anglais" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">Anglais B2</button>
+          <button onclick="setTrainingSubj('Oraux')" data-ts="Oraux" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">Oraux & CSE</button>
         </div>
       </div>
 
       <!-- SOUS-VUE FLASHCARDS -->
-      <div id="subview-fc" class="max-w-3xl mx-auto space-y-5">
-        <div class="flex items-center justify-between text-xs font-bold text-stone-500 px-2">
+      <div id="subview-fc" class="max-w-3xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold text-stone-500 px-1">
           <span id="fc-pos-label" class="font-mono">Carte 1 / 165</span>
           <span id="fc-state-pill" class="px-3 py-1 rounded-full bg-stone-200 text-stone-700">Non évaluée</span>
         </div>
 
         <!-- Carte 3D Recto / Verso -->
         <div onclick="toggleFlipCard()" class="perspective-1000 cursor-pointer select-none">
-          <div id="fc-3d-box" class="preserve-3d relative w-full min-h-[340px] rounded-3xl">
-            <div class="backface-hidden absolute inset-0 paper-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-2 border-[#E2DACB]">
+          <div id="fc-3d-box" class="preserve-3d relative w-full min-h-[300px] sm:min-h-[340px] rounded-3xl">
+            <div class="backface-hidden absolute inset-0 paper-card rounded-3xl p-5 sm:p-8 flex flex-col justify-between border-2 border-[#E2DACB] overflow-y-auto">
               <div class="flex items-center justify-between gap-2">
-                <span id="fc-front-cat" class="text-xs font-extrabold uppercase tracking-wider text-[#14532D] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Catégorie</span>
-                <span class="text-xs text-stone-400 font-medium">Clic ou Espace pour retourner ↻</span>
+                <span id="fc-front-cat" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-[#14532D] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">Catégorie</span>
+                <span class="text-[11px] text-stone-400 font-medium shrink-0">Toucher ↻</span>
               </div>
-              <div id="fc-front-q" class="font-serif-title text-xl sm:text-2xl font-bold text-stone-900 text-center my-auto py-6 leading-relaxed"></div>
-              <div class="text-center text-xs text-stone-400 font-medium border-t border-stone-100 pt-3">
-                Question Recto • Rappel actif (Cycle 4 / CRPE 2027)
+              <div id="fc-front-q" class="font-serif-title text-lg sm:text-2xl font-bold text-stone-900 text-center my-auto py-4 leading-relaxed"></div>
+              <div class="text-center text-[11px] text-stone-400 font-medium border-t border-stone-100 pt-2.5">
+                Question Recto • Rappel actif
               </div>
             </div>
 
-            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#18261E] text-stone-100 rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-xl border border-emerald-800/40">
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#18261E] text-stone-100 rounded-3xl p-5 sm:p-8 flex flex-col justify-between shadow-xl border border-emerald-800/40 overflow-y-auto">
               <div class="flex items-center justify-between gap-2">
-                <span id="fc-back-cat" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">Réponse Attendue par le Jury</span>
-                <span class="text-xs text-stone-400 font-medium">Clic ou Espace ↺</span>
+                <span id="fc-back-cat" class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 bg-white/10 px-2.5 py-1 rounded-full">Réponse</span>
+                <span class="text-[11px] text-stone-400 font-medium shrink-0">Toucher ↺</span>
               </div>
-              <div id="fc-back-a" class="text-sm sm:text-base font-normal text-stone-100 my-auto py-4 whitespace-pre-line leading-relaxed"></div>
-              <div class="text-center text-xs text-amber-300/90 font-semibold border-t border-white/10 pt-3">
-                Auto-évalue ta maîtrise ci-dessous pour passer à la carte suivante
+              <div id="fc-back-a" class="text-sm sm:text-base font-normal text-stone-100 my-auto py-3 whitespace-pre-line leading-relaxed"></div>
+              <div class="text-center text-[11px] text-amber-300/90 font-semibold border-t border-white/10 pt-2.5">
+                Auto-évalue ta maîtrise ci-dessous
               </div>
             </div>
           </div>
         </div>
 
-        <div class="paper-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button onclick="stepFc(-1)" class="px-3.5 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">← Précédente</button>
-            <button onclick="stepFc(1)" class="px-3.5 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">Suivante →</button>
-            <button onclick="shuffleActiveFc()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">🔀 Mélanger</button>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button onclick="rateFc('arevoir')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-extrabold transition">
+        <div class="paper-card rounded-2xl sm:rounded-3xl p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="grid grid-cols-3 gap-2 w-full sm:w-auto sm:order-2">
+            <button onclick="rateFc('arevoir')" class="min-h-[44px] px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-extrabold transition">
               🔁 À revoir
             </button>
-            <button onclick="rateFc('encours')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold transition">
+            <button onclick="rateFc('encours')" class="min-h-[44px] px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold transition">
               ⏳ Moyen
             </button>
-            <button onclick="rateFc('acquis')" class="px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-extrabold shadow-xs transition">
+            <button onclick="rateFc('acquis')" class="min-h-[44px] px-3 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-extrabold shadow-xs transition">
               ✔ Acquis
             </button>
+          </div>
+          <div class="flex items-center justify-between sm:justify-start gap-2 sm:order-1">
+            <button onclick="stepFc(-1)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">← Préc.</button>
+            <button onclick="shuffleActiveFc()" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">🔀 Mélanger</button>
+            <button onclick="stepFc(1)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">Suiv. →</button>
           </div>
         </div>
       </div>
@@ -582,16 +608,16 @@
     <!-- ONGLET 6 : SIMULATEUR D'ÉPREUVES (ÉCRIT & ORAL + CAS CSE + PITCH)   -->
     <!-- =================================================================== -->
     <section id="tab-simulateur" class="hidden space-y-6">
-      <div class="paper-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="switchSimModule('sujets')" id="btn-sim-mod-sujets" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
-            📝 1. Simulations Chronométrées (8)
+      <div class="paper-card rounded-2xl sm:rounded-3xl p-3 sm:p-5">
+        <div class="flex overflow-x-auto no-scrollbar items-center gap-2">
+          <button onclick="switchSimModule('sujets')" id="btn-sim-mod-sujets" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition shrink-0">
+            📝 Simulations (8)
           </button>
-          <button onclick="switchSimModule('cas')" id="btn-sim-mod-cas" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
-            ⚖️ 2. Simulateur Oral 2 — Cas Pratiques CSE & EPS (15)
+          <button onclick="switchSimModule('cas')" id="btn-sim-mod-cas" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+            ⚖️ Cas Pratiques CSE (15)
           </button>
-          <button onclick="switchSimModule('pitch')" id="btn-sim-mod-pitch" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
-            🎯 3. Constructeur de Pitch 5 min (3e Concours • STAR)
+          <button onclick="switchSimModule('pitch')" id="btn-sim-mod-pitch" class="min-h-[40px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition shrink-0">
+            🎯 Pitch 5 min (STAR)
           </button>
         </div>
       </div>
@@ -909,10 +935,12 @@
       activeFicheId: window.COACH_DATA.fiches[0].id,
       readerLargeFont: false,
       readerFullWidth: false,
+      mobileDrawerOpen: false,
       activeAnnaleIdx: 0,
       annaleSolOpen: {},
       practiceMode: 'fc',
       trainingSubj: 'ALL',
+      onlyReview: false,
       fcIdx: 0,
       fcFlipped: false,
       qcmIdx: 0,
@@ -1029,9 +1057,43 @@
       const d = Math.floor(diff / (1000 * 60 * 60 * 24));
       const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const m = Math.floor((diff / (1000 * 60)) % 60);
-      document.getElementById('cd-days').textContent = d;
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+      const dEl = document.getElementById('cd-days');
+      const dmEl = document.getElementById('cd-days-mobile');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      if (dEl) dEl.textContent = d;
+      if (dmEl) dmEl.textContent = d;
+      if (hEl) hEl.textContent = String(h).padStart(2, '0');
+      if (mEl) mEl.textContent = String(m).padStart(2, '0');
+    }
+
+    function updateCrpeReadProgress() {
+      const wrap = document.getElementById('crpe-read-progress-wrap');
+      const bar = document.getElementById('crpe-read-progress-bar');
+      if (!wrap || !bar) return;
+      const show = appState.activeTab === 'fiches' || appState.activeTab === 'annales';
+      wrap.classList.toggle('hidden', !show);
+      if (!show) { bar.style.width = '0%'; return; }
+      const st = window.scrollY || document.documentElement.scrollTop;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      bar.style.width = `${Math.min(100, Math.round((st / max) * 100))}%`;
+    }
+
+    window.addEventListener('scroll', updateCrpeReadProgress, { passive: true });
+
+    function resumeActiveFiche() {
+      switchTab('fiches');
+      renderFichesTab();
+    }
+
+    function openInstallCrpeModal() {
+      const m = document.getElementById('crpe-install-modal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+
+    function closeInstallCrpeModal() {
+      const m = document.getElementById('crpe-install-modal');
+      if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
     }
 
     // --- NAVIGATION ONGLETS ---
@@ -1040,12 +1102,15 @@
       ['dashboard', 'fiches', 'annales', 'chrono', 'entrainement', 'simulateur'].forEach(t => {
         const sec = document.getElementById('tab-' + t);
         const btn = document.getElementById('nav-' + t);
+        const mbtn = document.getElementById('mnav-' + t);
         if (t === tab) {
-          sec.classList.remove('hidden');
-          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-[#14532D] text-white shadow-xs shrink-0';
+          if (sec) sec.classList.remove('hidden');
+          if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-[#14532D] text-white shadow-xs shrink-0';
+          if (mbtn) mbtn.className = 'flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-extrabold text-[#14532D] bg-emerald-50/70 transition';
         } else {
-          sec.classList.add('hidden');
-          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-stone-600 hover:bg-[#EFEAE0] hover:text-stone-900 shrink-0';
+          if (sec) sec.classList.add('hidden');
+          if (btn) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 text-stone-600 hover:bg-[#EFEAE0] hover:text-stone-900 shrink-0';
+          if (mbtn) mbtn.className = 'flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500 transition';
         }
       });
 
@@ -1055,6 +1120,7 @@
         stopQcmChrono();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateCrpeReadProgress();
     }
 
     // --- CALCULS & RENDU DASHBOARD ---
@@ -1212,8 +1278,23 @@
       });
     }
 
+    function toggleMobileFicheDrawer() {
+      appState.mobileDrawerOpen = !appState.mobileDrawerOpen;
+      const wrap = document.getElementById('fiches-sidebar-wrap');
+      const chev = document.getElementById('mobile-fiche-chevron');
+      if (wrap) {
+        wrap.classList.toggle('hidden', !appState.mobileDrawerOpen);
+      }
+      if (chev) chev.textContent = appState.mobileDrawerOpen ? '▴' : '▾';
+    }
+
     function selectFiche(id) {
       appState.activeFicheId = id;
+      appState.mobileDrawerOpen = false;
+      const wrap = document.getElementById('fiches-sidebar-wrap');
+      const chev = document.getElementById('mobile-fiche-chevron');
+      if (wrap && window.innerWidth < 1024) wrap.classList.add('hidden');
+      if (chev) chev.textContent = '▾';
       renderFichesTab();
       if (window.innerWidth < 1024) {
         setTimeout(() => {
@@ -1384,10 +1465,17 @@
       }).join('');
 
       const activeFiche = window.COACH_DATA.fiches.find(f => f.id === appState.activeFicheId) || list[0];
+      const mfCount = document.getElementById('mobile-fiche-count');
+      const mfCur = document.getElementById('mobile-fiche-current');
+      if (mfCount) mfCount.textContent = list.length;
+      if (mfCur) mfCur.textContent = activeFiche ? activeFiche.titre.replace(/^★\s*/, '') : 'Aucune fiche';
       if (!activeFiche) {
         document.getElementById('fiche-reader').innerHTML = `<p class="text-sm text-stone-500">Aucune fiche ne correspond à ta recherche.</p>`;
         return;
       }
+      const fichePos = list.findIndex(x => x.id === activeFiche.id);
+      const prevFiche = fichePos > 0 ? list[fichePos - 1] : null;
+      const nextFiche = fichePos >= 0 && fichePos < list.length - 1 ? list[fichePos + 1] : null;
 
       const th = SUBJECT_THEMES[activeFiche.matiere] || SUBJECT_THEMES.Francais;
       const curStatus = appState.ficheStatus[activeFiche.id] || '';
@@ -1478,9 +1566,21 @@
           </div>
           <textarea id="fiche-note-textarea" rows="4" oninput="saveFicheNote('${activeFiche.id}')" placeholder="Note ici tes moyens mnémotechniques, exemples de séquences ou points à relire la veille de l'écrit..." class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-4 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]">${curNote}</textarea>
         </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          ${prevFiche ? `<button onclick="selectFiche('${prevFiche.id}')" class="p-3 rounded-2xl border border-[#E6E0D4] bg-[#FAF7F2] hover:border-[#14532D] text-left transition min-h-[54px]">
+            <div class="text-[10px] font-bold uppercase text-stone-400">← Précédente</div>
+            <div class="text-xs font-bold text-stone-900 line-clamp-1 mt-0.5">${prevFiche.titre.replace(/^★\s*/, '')}</div>
+          </button>` : `<div></div>`}
+          ${nextFiche ? `<button onclick="selectFiche('${nextFiche.id}')" class="p-3 rounded-2xl border border-[#E6E0D4] bg-[#FAF7F2] hover:border-[#14532D] text-right transition min-h-[54px]">
+            <div class="text-[10px] font-bold uppercase text-[#14532D]">Suivante →</div>
+            <div class="text-xs font-bold text-stone-900 line-clamp-1 mt-0.5">${nextFiche.titre.replace(/^★\s*/, '')}</div>
+          </button>` : `<div></div>`}
+        </div>
       `;
 
       renderLaTeX(document.getElementById('fiche-reader'));
+      updateCrpeReadProgress();
     }
 
     // =========================================================================
@@ -1688,23 +1788,50 @@
       }
     }
 
+    function rebuildTrainingPools() {
+      const subj = appState.trainingSubj;
+      let fcBase = subj === 'ALL'
+        ? [...window.COACH_DATA.flashcards]
+        : window.COACH_DATA.flashcards.filter(x => x.matiere === subj);
+      let qcmBase = subj === 'ALL'
+        ? [...window.COACH_DATA.qcm]
+        : window.COACH_DATA.qcm.filter(x => x.matiere === subj);
+
+      if (appState.onlyReview) {
+        fcBase = fcBase.filter(x => appState.fcStatus[x.id] === 'arevoir' || appState.fcStatus[x.id] === 'encours');
+        qcmBase = qcmBase.filter(x => appState.qcmStatus[x.id] === 'arevoir' || appState.qcmStatus[x.id] === 'encours');
+      }
+
+      activeFcPool = fcBase;
+      activeQcmPool = qcmBase;
+      if (appState.fcIdx >= activeFcPool.length) appState.fcIdx = 0;
+      if (appState.qcmIdx >= activeQcmPool.length) appState.qcmIdx = 0;
+    }
+
+    function toggleOnlyReview() {
+      appState.onlyReview = !appState.onlyReview;
+      const btn = document.getElementById('btn-only-review');
+      if (btn) {
+        btn.className = appState.onlyReview
+          ? 'min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-extrabold border border-rose-500 bg-rose-600 text-white shadow-xs transition'
+          : 'min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold border border-[#D6CFC2] bg-white text-stone-700 hover:bg-rose-50 transition';
+      }
+      rebuildTrainingPools();
+      renderFc();
+      renderQcm();
+    }
+
     function setTrainingSubj(subj) {
       appState.trainingSubj = subj;
       document.querySelectorAll('.ts-btn').forEach(btn => {
         if (btn.dataset.ts === subj) {
-          btn.className = 'ts-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-stone-900 text-white';
+          btn.className = 'ts-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-stone-900 text-white shrink-0';
         } else {
-          btn.className = 'ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2]';
+          btn.className = 'ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2] shrink-0';
         }
       });
 
-      activeFcPool = subj === 'ALL'
-        ? [...window.COACH_DATA.flashcards]
-        : window.COACH_DATA.flashcards.filter(x => x.matiere === subj);
-      activeQcmPool = subj === 'ALL'
-        ? [...window.COACH_DATA.qcm]
-        : window.COACH_DATA.qcm.filter(x => x.matiere === subj);
-
+      rebuildTrainingPools();
       appState.fcIdx = 0;
       appState.qcmIdx = 0;
       renderFc();
@@ -1712,7 +1839,14 @@
     }
 
     function renderFc() {
-      if (activeFcPool.length === 0) return;
+      if (activeFcPool.length === 0) {
+        document.getElementById('fc-pos-label').textContent = '0 carte à revoir';
+        document.getElementById('fc-front-cat').textContent = 'Bravo !';
+        document.getElementById('fc-front-q').textContent = 'Aucune carte marquée « À revoir » dans cette matière. Désactive le filtre pour tout parcourir.';
+        document.getElementById('fc-back-a').textContent = 'Tout est maîtrisé !';
+        document.getElementById('fc-state-pill').textContent = '✔ Complet';
+        return;
+      }
       const card = activeFcPool[appState.fcIdx];
       appState.fcFlipped = false;
       document.getElementById('fc-3d-box').classList.remove('is-flipped');
@@ -1806,7 +1940,15 @@
     }
 
     function renderQcm() {
-      if (activeQcmPool.length === 0) return;
+      if (activeQcmPool.length === 0) {
+        document.getElementById('qcm-pos-label').textContent = '0 question à revoir';
+        document.getElementById('qcm-cat-label').textContent = 'Bravo !';
+        document.getElementById('qcm-q-text').textContent = 'Aucun QCM marqué « À revoir » dans cette matière. Désactive le filtre pour t\'entraîner sur les 100 QCM.';
+        document.getElementById('qcm-choices-box').innerHTML = '';
+        document.getElementById('qcm-exp-box').classList.add('hidden');
+        stopQcmChrono();
+        return;
+      }
       const q = activeQcmPool[appState.qcmIdx];
       document.getElementById('qcm-pos-label').textContent = `Question ${appState.qcmIdx + 1} / ${activeQcmPool.length} (${q.id})`;
       document.getElementById('qcm-cat-label').textContent = q.cat;
@@ -2257,5 +2399,45 @@
       if (window.lucide) window.lucide.createIcons();
     });
   </script>
+  <!-- Barre de navigation fixe iOS (mobile uniquement) -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-t border-[#E6E0D4] mobile-safe-bottom">
+    <div class="grid grid-cols-6 max-w-lg mx-auto">
+      <button onclick="switchTab('dashboard')" id="mnav-dashboard" class="flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500">
+        <i data-lucide="home" class="w-5 h-5"></i><span>Accueil</span>
+      </button>
+      <button onclick="switchTab('fiches')" id="mnav-fiches" class="flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500">
+        <i data-lucide="book-open" class="w-5 h-5"></i><span>Fiches</span>
+      </button>
+      <button onclick="switchTab('annales')" id="mnav-annales" class="flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500">
+        <i data-lucide="scroll-text" class="w-5 h-5"></i><span>Annales</span>
+      </button>
+      <button onclick="switchTab('chrono')" id="mnav-chrono" class="flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500">
+        <i data-lucide="landmark" class="w-5 h-5"></i><span>Frise</span>
+      </button>
+      <button onclick="switchTab('entrainement')" id="mnav-entrainement" class="flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500">
+        <i data-lucide="layers" class="w-5 h-5"></i><span>Quiz</span>
+      </button>
+      <button onclick="switchTab('simulateur')" id="mnav-simulateur" class="flex flex-col items-center justify-center min-h-[54px] gap-0.5 text-[10px] font-semibold text-stone-500">
+        <i data-lucide="mic" class="w-5 h-5"></i><span>Oral</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Modale Installer sur iPhone -->
+  <div id="crpe-install-modal" onclick="if(event.target===this) closeInstallCrpeModal()" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 backdrop-blur-xs p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-title font-bold text-lg text-stone-900">Installer CRPE 2027 sur iPhone</h3>
+        <button onclick="closeInstallCrpeModal()" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-xs text-stone-600">Ajoute cet espace en icône plein écran sur ton iPhone (comme une vraie application) :</p>
+      <ol class="space-y-3 text-sm text-stone-800">
+        <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-emerald-100 text-[#14532D] font-extrabold text-xs flex items-center justify-center shrink-0">1</span><span>Ouvre ce lien dans <strong>Safari</strong> sur iPhone.</span></li>
+        <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-emerald-100 text-[#14532D] font-extrabold text-xs flex items-center justify-center shrink-0">2</span><span>Appuie sur <strong>Partager</strong> (carré avec flèche vers le haut).</span></li>
+        <li class="flex gap-3 items-start"><span class="w-6 h-6 rounded-full bg-emerald-100 text-[#14532D] font-extrabold text-xs flex items-center justify-center shrink-0">3</span><span>Choisis <strong>« Sur l'écran d'accueil »</strong> puis <strong>Ajouter</strong>.</span></li>
+      </ol>
+      <button onclick="closeInstallCrpeModal()" class="w-full min-h-[44px] py-3 rounded-xl bg-[#14532D] text-white font-bold text-sm hover:bg-[#166534]">Compris !</button>
+    </div>
+  </div>
 </body>
 </html>
