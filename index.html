@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRPE 2027 — L'Atelier de Préparation (3e Concours • Cycle 4)</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CRPE 2027" />
+  <meta name="theme-color" content="#14532D" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script src="data.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap');
+
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4EFE6;
+      --border-warm: #E6E0D4;
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --accent-forest: #14532D;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-title {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .font-editorial {
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    /* Carte Papier Élégante */
+    .paper-card {
+      background: #FFFFFF;
+      border: 1px solid #E6E0D4;
+      box-shadow: 0 2px 14px -3px rgba(28, 25, 23, 0.04), 0 1px 3px rgba(28, 25, 23, 0.02);
+    }
+
+    .paper-card-hover {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .paper-card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -6px rgba(28, 25, 23, 0.08);
+      border-color: #D1C7B7;
+    }
+
+    /* Amélioration de la lisibilité des formules mathématiques KaTeX */
+    .katex {
+      font-size: 1.08em !important;
+    }
+    .katex-display {
+      margin: 0.85em 0 !important;
+      padding: 0.85rem 1.1rem !important;
+      background: #FAF7F2 !important;
+      border: 1px solid #E2DACB !important;
+      border-radius: 12px !important;
+      overflow-x: auto !important;
+    }
+
+    /* Refonte esthétique automatique de TOUS les tableaux des fiches */
+    #fiche-reader table {
+      width: 100% !important;
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      font-size: 0.95rem !important;
+      line-height: 1.7 !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+    }
+
+    #fiche-reader table thead,
+    #fiche-reader table thead tr {
+      background: #F3EFE6 !important;
+      color: #1C1917 !important;
+    }
+
+    #fiche-reader table th {
+      background: #F3EFE6 !important;
+      color: #292524 !important;
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-size: 0.8rem !important;
+      font-weight: 800 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.04em !important;
+      padding: 15px 18px !important;
+      border-bottom: 2px solid #DDD5C7 !important;
+    }
+
+    #fiche-reader table td {
+      padding: 15px 18px !important;
+      color: #292524 !important;
+      border-bottom: 1px solid #EFECE6 !important;
+      vertical-align: top !important;
+      font-size: 0.95rem !important;
+      line-height: 1.7 !important;
+    }
+
+    #fiche-reader table tbody tr:last-child td {
+      border-bottom: none !important;
+    }
+
+    #fiche-reader table tbody tr:nth-child(even) {
+      background-color: #FCFBF8 !important;
+    }
+
+    #fiche-reader table tbody tr:hover {
+      background-color: #F7F4EC !important;
+    }
+
+    /* Mode grande taille de lecture */
+    .reader-lg .fiche-point-body {
+      font-size: 1.1rem !important;
+      line-height: 1.9 !important;
+    }
+
+    /* Flashcards 3D */
+    .perspective-1000 { perspective: 1400px; }
+    .preserve-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .is-flipped { transform: rotateY(180deg); }
+
+    /* Scrollbar douce */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F4EFE6; }
+    ::-webkit-scrollbar-thumb { background: #D1C7B7; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A89F91; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-stone-900">
+
+  <!-- ===================================================================== -->
+  <!-- EN-TÊTE ÉDITORIAL LUMINEUX & NAVIGATION ÉPURÉE                        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E6E0D4]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Ligne supérieure : Identité + Compte à rebours -->
+      <div class="py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-[#14532D] text-amber-200 flex items-center justify-center font-serif-title font-bold text-xl shadow-sm shrink-0">
+            C
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300/60">
+                Session 2027 • 3e Concours
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-200/70 text-stone-700">
+                Programme Cycle 4 • HG-EMC · Arts · Anglais B2
+              </span>
+            </div>
+            <h1 class="font-serif-title text-lg sm:text-xl font-bold text-stone-900 tracking-tight mt-0.5">
+              L'Atelier CRPE 2027 — Carnet d'Étude, Fiches Maîtresses & Annales Officielles
+            </h1>
+          </div>
+        </div>
+
+        <!-- Compte à rebours raffiné -->
+        <div class="flex items-center gap-3 bg-white border border-[#E6E0D4] rounded-2xl px-4 py-2 shadow-2xs self-start md:self-auto">
+          <div class="pr-2 border-r border-stone-200">
+            <div class="text-[10px] uppercase tracking-wider font-extrabold text-stone-400">Écrits officiels</div>
+            <div class="text-xs font-extrabold text-[#14532D]">30 & 31 Mars 2027</div>
+          </div>
+          <div class="flex items-center gap-2.5 text-center">
+            <div>
+              <span id="cd-days" class="font-serif-title text-base sm:text-lg font-bold text-stone-900">--</span>
+              <span class="text-[10px] font-bold uppercase text-stone-400 block -mt-1">Jours</span>
+            </div>
+            <span class="text-stone-300 font-bold">:</span>
+            <div>
+              <span id="cd-hours" class="font-serif-title text-base sm:text-lg font-bold text-stone-900">--</span>
+              <span class="text-[10px] font-bold uppercase text-stone-400 block -mt-1">Heures</span>
+            </div>
+            <span class="text-stone-300 font-bold">:</span>
+            <div>
+              <span id="cd-mins" class="font-serif-title text-base sm:text-lg font-bold text-stone-900">--</span>
+              <span class="text-[10px] font-bold uppercase text-stone-400 block -mt-1">Min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barre d'onglets (6 onglets clairs) -->
+      <nav class="flex overflow-x-auto gap-1.5 py-2 border-t border-[#ECE7DC] no-scrollbar">
+        <button onclick="switchTab('dashboard')" id="nav-dashboard" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <span>📊</span> Tableau de bord
+        </button>
+        <button onclick="switchTab('fiches')" id="nav-fiches" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <span>📖</span> Fiches de cours (19)
+        </button>
+        <button onclick="switchTab('annales')" id="nav-annales" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <span>📜</span> Annales & Sujets Zéro 2027 (6)
+        </button>
+        <button onclick="switchTab('chrono')" id="nav-chrono" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <span>🏛️</span> Frise Histoire & Arts
+        </button>
+        <button onclick="switchTab('entrainement')" id="nav-entrainement" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <span>🗂️</span> Flashcards (165) & QCM (95)
+        </button>
+        <button onclick="switchTab('simulateur')" id="nav-simulateur" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
+          <span>🎙️</span> Simulateur & Oral 2
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENU PRINCIPAL                                                     -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1">
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 1 : TABLEAU DE BORD                                          -->
+    <!-- =================================================================== -->
+    <section id="tab-dashboard" class="space-y-8">
+
+      <!-- Carte d'accueil éditoriale -->
+      <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F5EFE4] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#14532D] bg-emerald-950/5 border border-emerald-800/15 px-3 py-1 rounded-full">
+            <span>🌿</span> Parcours 3e Concours Verrouillé • Réforme 2027 (320 Points)
+          </div>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+            Bienvenue dans ton Atelier de Préparation CRPE 2027
+          </h2>
+          <p class="text-sm sm:text-[15px] text-stone-600 leading-relaxed">
+            Retrouve tes <strong>6 fiches maîtresses exhaustives</strong> (dont ta fiche <em>Arts</em> synchronisée mot pour mot et ta fiche <em>Maths</em> expliquée pas à pas), les <strong>6 Sujets Zéro & Annales officielles corrigées</strong> (<em>Devenir Enseignant</em>), ainsi que tes <strong>165 flashcards</strong> et <strong>95 QCM</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button onclick="switchTab('fiches')" class="px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xs transition">
+            <span>📖</span> Lire les Fiches
+          </button>
+          <button onclick="switchTab('annales')" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs sm:text-sm font-extrabold flex items-center gap-2 transition">
+            <span>📜</span> Sujets Zéro 2027
+          </button>
+          <button onclick="exportDataJSON()" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-[#D6CFC2] text-xs font-bold flex items-center gap-1.5 transition">
+            <span>⬇️</span> Sauvegarder
+          </button>
+          <label class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 text-stone-800 border border-[#D6CFC2] text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+            <span>⬆️</span> Importer
+            <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+          </label>
+          <button onclick="resetAllData()" class="px-3 py-2.5 rounded-xl text-stone-400 hover:text-rose-700 hover:bg-rose-50 text-xs font-semibold transition" title="Réinitialiser la progression">
+            ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Cartes KPI de Maîtrise -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="paper-card rounded-3xl p-6 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
+              ✔ Maîtrisé / Acquis
+            </span>
+            <div id="kpi-acquis" class="font-serif-title text-4xl font-bold text-emerald-700 mt-3">0</div>
+            <p class="text-xs text-stone-500 mt-1">Fiches, flashcards et QCM validés</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center text-xl">
+            ★
+          </div>
+        </div>
+
+        <div class="paper-card rounded-3xl p-6 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">
+              ⏳ En consolidation
+            </span>
+            <div id="kpi-encours" class="font-serif-title text-4xl font-bold text-amber-700 mt-3">0</div>
+            <p class="text-xs text-stone-500 mt-1">Notions en cours d'appropriation</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center text-xl">
+            ⚡
+          </div>
+        </div>
+
+        <div class="paper-card rounded-3xl p-6 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">
+              🔁 À retravailler
+            </span>
+            <div id="kpi-arevoir" class="font-serif-title text-4xl font-bold text-rose-700 mt-3">0</div>
+            <p class="text-xs text-stone-500 mt-1">Points prioritaires pour ta prochaine session</p>
+          </div>
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200/70 text-rose-700 flex items-center justify-center text-xl">
+            🎯
+          </div>
+        </div>
+      </div>
+
+      <!-- Accès rapide par Matière -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="font-serif-title text-xl font-bold text-stone-900">Accès direct par discipline</h3>
+            <p class="text-xs sm:text-sm text-stone-500">Clique sur une matière pour ouvrir immédiatement sa Fiche Maîtresse et ses fiches thématiques.</p>
+          </div>
+          <span id="global-pct-badge" class="text-xs font-extrabold text-[#14532D] bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+            Progression globale : 0%
+          </span>
+        </div>
+
+        <div id="dashboard-matieres-bars" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Jauges de progression par Épreuve Officielle -->
+      <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div>
+          <h3 class="font-serif-title text-xl font-bold text-stone-900">Architecture officielle des 4 épreuves (Arrêté du 20 août 2026)</h3>
+          <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Suivi de ta préparation pondéré selon les coefficients officiels (Écrit 1 Coeff 5 • Écrit 2 Coeff 3 • Oral 1 Coeff 5 • Oral 2 Coeff 3).</p>
+        </div>
+        <div id="dashboard-epreuves-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 2 : LECTEUR DE FICHES ÉDITORIAL                              -->
+    <!-- =================================================================== -->
+    <section id="tab-fiches" class="hidden space-y-6">
+
+      <!-- Barre d'outils du Lecteur -->
+      <div class="paper-card rounded-3xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-1.5" id="fiche-subj-buttons">
+            <button onclick="filterFiches('ALL')" data-f="ALL" class="f-btn px-3.5 py-2 rounded-xl text-xs font-extrabold transition">Toutes (19)</button>
+            <button onclick="filterFiches('Francais')" data-f="Francais" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">📕 Français</button>
+            <button onclick="filterFiches('Maths')" data-f="Maths" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">📘 Mathématiques</button>
+            <button onclick="filterFiches('HG_EMC')" data-f="HG_EMC" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">📙 Histoire-Géo-EMC</button>
+            <button onclick="filterFiches('Arts')" data-f="Arts" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">🎨 Arts & Musique</button>
+            <button onclick="filterFiches('Anglais')" data-f="Anglais" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">🇬🇧 Anglais B2</button>
+            <button onclick="filterFiches('Oraux')" data-f="Oraux" class="f-btn px-3.5 py-2 rounded-xl text-xs font-bold transition">🎙️ Oraux 1 & 2</button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="relative flex-1 sm:w-52">
+              <input id="fiche-search-input" type="text" oninput="renderFichesTab()" placeholder="Rechercher une notion..." class="w-full pl-8 pr-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-[#FAF7F2] text-xs text-stone-800 focus:outline-none focus:border-[#14532D]" />
+              <span class="absolute left-2.5 top-2 text-stone-400 text-xs">🔍</span>
+            </div>
+            <button onclick="toggleReaderFontSize()" id="btn-font-size" class="px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition" title="Agrandir ou réduire la taille du texte">
+              Aa Confort+
+            </button>
+            <button onclick="toggleSidebarExpand()" id="btn-zen-mode" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition">
+              <span>↔</span> Pleine largeur
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grille Sommaire Latéral + Page de Lecture -->
+      <div id="fiches-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <aside id="fiches-sidebar-wrap" class="lg:col-span-4 lg:sticky lg:top-32 max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 space-y-2.5">
+          <div id="fiches-sidebar" class="space-y-2.5"></div>
+        </aside>
+
+        <article id="fiche-reader" class="lg:col-span-8 paper-card rounded-3xl p-6 sm:p-10 space-y-8"></article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 3 : ANNALES & SUJETS ZÉRO OFFICIELS 2027 (NOUVEAU !)          -->
+    <!-- =================================================================== -->
+    <section id="tab-annales" class="hidden space-y-6">
+      <!-- Bandeau d'explication -->
+      <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F3EDE0] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="space-y-1.5 max-w-3xl">
+          <div class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/60">
+            <span>📜</span> Sujets Zéro Officiels du Ministère (Devenir Enseignant) • Session 2026 / 2027
+          </div>
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900">
+            Annales & Sujets Zéro Corrigés Pas à Pas (Écrit 1, Écrit 2, Oral 1 & Oral 2)
+          </h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Entraîne-toi sur les sujets étalons inspirés des publications officielles du ministère (<em>La Barbe bleue</em> de Perrault en Français, les 5 exercices types de Maths Cycle 4, <em>L'âge industriel au XIXe siècle</em> en HG-EMC, <em>Ressemblance, Corps & Paysage sonore</em> en Arts, <em>Digital Literacy</em> en Anglais B2 et les situations d'Oraux). Rédige tes réponses puis affiche le corrigé détaillé question par question.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="toggleAllAnnaleSolutions(true)" class="px-3.5 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-extrabold shadow-xs transition">
+            👁️ Tout afficher les corrigés
+          </button>
+          <button onclick="toggleAllAnnaleSolutions(false)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-stone-50 text-stone-700 border border-[#D6CFC2] text-xs font-bold transition">
+            🙈 Tout masquer
+          </button>
+        </div>
+      </div>
+
+      <!-- Sélecteur des 6 Annales Officielles -->
+      <div id="annales-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+      <!-- Zone de lecture du Sujet Zéro & Corrigés interactifs -->
+      <div id="annale-viewer" class="space-y-6"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 4 : FRISE TRANSVERSALE HISTOIRE & HISTOIRE DES ARTS          -->
+    <!-- =================================================================== -->
+    <section id="tab-chrono" class="hidden space-y-8">
+      <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F3EDE0]">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/60">
+          Pont Interdisciplinaire Écrit 2 • Option A (Histoire) ↔ Option C (Arts)
+        </span>
+        <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900 mt-3">
+          Frise Synoptique : Grandes Périodes du Cycle 4 & Œuvres Canoniques
+        </h2>
+        <p class="text-sm text-stone-600 mt-1.5 max-w-3xl leading-relaxed">
+          Chaque thème historique de 5e, 4e et 3e est associé à ses œuvres plastiques, architecturales et musicales de référence. Mobilise ces croisements dans tes copies d'Histoire-Géo-EMC comme dans celles d'Arts pour faire la différence.
+        </p>
+      </div>
+
+      <div id="chrono-timeline" class="relative space-y-5 before:hidden lg:before:block before:absolute before:left-[28%] before:top-6 before:bottom-6 before:w-0.5 before:bg-[#DFD7C8]"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 5 : FLASHCARDS (165) & QUIZ QCM (95)                         -->
+    <!-- =================================================================== -->
+    <section id="tab-entrainement" class="hidden space-y-6">
+      <div class="paper-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button onclick="switchPracticeMode('fc')" id="btn-mode-fc" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            🗂️ 165 Flashcards Actives
+          </button>
+          <button onclick="switchPracticeMode('qcm')" id="btn-mode-qcm" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+            ⏱️ 95 QCM Chronométrés
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5" id="practice-subj-filters">
+          <button onclick="setTrainingSubj('ALL')" data-ts="ALL" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-extrabold">Toutes</button>
+          <button onclick="setTrainingSubj('Francais')" data-ts="Francais" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Français</button>
+          <button onclick="setTrainingSubj('Maths')" data-ts="Maths" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Maths</button>
+          <button onclick="setTrainingSubj('HG_EMC')" data-ts="HG_EMC" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">HG-EMC</button>
+          <button onclick="setTrainingSubj('Arts')" data-ts="Arts" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Arts</button>
+          <button onclick="setTrainingSubj('Anglais')" data-ts="Anglais" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Anglais B2</button>
+          <button onclick="setTrainingSubj('Oraux')" data-ts="Oraux" class="ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold">Oraux & CSE</button>
+        </div>
+      </div>
+
+      <!-- SOUS-VUE FLASHCARDS -->
+      <div id="subview-fc" class="max-w-3xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs font-bold text-stone-500 px-2">
+          <span id="fc-pos-label" class="font-mono">Carte 1 / 165</span>
+          <span id="fc-state-pill" class="px-3 py-1 rounded-full bg-stone-200 text-stone-700">Non évaluée</span>
+        </div>
+
+        <!-- Carte 3D Recto / Verso -->
+        <div onclick="toggleFlipCard()" class="perspective-1000 cursor-pointer select-none">
+          <div id="fc-3d-box" class="preserve-3d relative w-full min-h-[340px] rounded-3xl">
+            <div class="backface-hidden absolute inset-0 paper-card rounded-3xl p-8 sm:p-10 flex flex-col justify-between border-2 border-[#E2DACB]">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-cat" class="text-xs font-extrabold uppercase tracking-wider text-[#14532D] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">Catégorie</span>
+                <span class="text-xs text-stone-400 font-medium">Clic ou Espace pour retourner ↻</span>
+              </div>
+              <div id="fc-front-q" class="font-serif-title text-xl sm:text-2xl font-bold text-stone-900 text-center my-auto py-6 leading-relaxed"></div>
+              <div class="text-center text-xs text-stone-400 font-medium border-t border-stone-100 pt-3">
+                Question Recto • Rappel actif (Cycle 4 / CRPE 2027)
+              </div>
+            </div>
+
+            <div class="backface-hidden rotate-y-180 absolute inset-0 bg-[#18261E] text-stone-100 rounded-3xl p-8 sm:p-10 flex flex-col justify-between shadow-xl border border-emerald-800/40">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-back-cat" class="text-xs font-extrabold uppercase tracking-wider text-amber-300 bg-white/10 px-3 py-1 rounded-full">Réponse Attendue par le Jury</span>
+                <span class="text-xs text-stone-400 font-medium">Clic ou Espace ↺</span>
+              </div>
+              <div id="fc-back-a" class="text-sm sm:text-base font-normal text-stone-100 my-auto py-4 whitespace-pre-line leading-relaxed"></div>
+              <div class="text-center text-xs text-amber-300/90 font-semibold border-t border-white/10 pt-3">
+                Auto-évalue ta maîtrise ci-dessous pour passer à la carte suivante
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="paper-card rounded-3xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button onclick="stepFc(-1)" class="px-3.5 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">← Précédente</button>
+            <button onclick="stepFc(1)" class="px-3.5 py-2 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">Suivante →</button>
+            <button onclick="shuffleActiveFc()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">🔀 Mélanger</button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="rateFc('arevoir')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-900 border border-rose-200 text-xs font-extrabold transition">
+              🔁 À revoir
+            </button>
+            <button onclick="rateFc('encours')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold transition">
+              ⏳ Moyen
+            </button>
+            <button onclick="rateFc('acquis')" class="px-4 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-extrabold shadow-xs transition">
+              ✔ Acquis
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOUS-VUE QCM CHRONOMÉTRÉ -->
+      <div id="subview-qcm" class="hidden max-w-3xl mx-auto space-y-5">
+        <div class="paper-card rounded-3xl p-6 sm:p-9 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/80 pb-4">
+            <div>
+              <span id="qcm-pos-label" class="text-xs font-extrabold uppercase tracking-wider text-[#14532D]">Question 1 / 95</span>
+              <h3 id="qcm-cat-label" class="text-sm font-bold text-stone-600 mt-0.5">Catégorie</h3>
+            </div>
+            <div class="flex items-center gap-2 bg-[#F4EFE6] border border-[#E2DACB] px-3.5 py-1.5 rounded-xl">
+              <span class="text-xs font-bold text-stone-500">⏱️ Temps :</span>
+              <span id="qcm-chrono-text" class="text-sm font-extrabold text-[#14532D]">0s / 45s</span>
+            </div>
+          </div>
+
+          <div id="qcm-q-text" class="font-serif-title text-lg sm:text-xl font-bold text-stone-900 leading-relaxed"></div>
+
+          <div id="qcm-choices-box" class="space-y-3"></div>
+
+          <div id="qcm-exp-box" class="hidden rounded-2xl p-5 space-y-2">
+            <div id="qcm-exp-title" class="font-extrabold text-sm"></div>
+            <p id="qcm-exp-body" class="text-sm text-stone-700 leading-relaxed"></p>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-stone-200/80">
+            <button onclick="stepQcm(-1)" class="px-4 py-2.5 rounded-xl bg-[#F4EFE6] hover:bg-[#E8E0D2] text-stone-800 text-xs font-bold transition">← Question précédente</button>
+            <button onclick="stepQcm(1)" class="px-5 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-extrabold shadow-xs transition">Question suivante →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ONGLET 6 : SIMULATEUR D'ÉPREUVES (ÉCRIT & ORAL + CAS CSE + PITCH)   -->
+    <!-- =================================================================== -->
+    <section id="tab-simulateur" class="hidden space-y-6">
+      <div class="paper-card rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchSimModule('sujets')" id="btn-sim-mod-sujets" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition">
+            📝 1. Simulations Chronométrées (8)
+          </button>
+          <button onclick="switchSimModule('cas')" id="btn-sim-mod-cas" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+            ⚖️ 2. Simulateur Oral 2 — Cas Pratiques CSE & EPS (15)
+          </button>
+          <button onclick="switchSimModule('pitch')" id="btn-sim-mod-pitch" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+            🎯 3. Constructeur de Pitch 5 min (3e Concours • STAR)
+          </button>
+        </div>
+      </div>
+
+      <!-- SOUS-MODULE A : SUJETS COMPLETS -->
+      <div id="sim-subview-sujets" class="space-y-6">
+        <div class="paper-card rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-serif-title text-xl font-bold text-stone-900">Simulateur d'Épreuves Chronométrées (Écrit 1, Écrit 2, Oral 1, Oral 2)</h2>
+            <p class="text-xs sm:text-sm text-stone-500 mt-0.5">Sélectionne un sujet, lance le chronomètre, rédige ton plan au brouillon et valide la grille officielle du jury.</p>
+          </div>
+          <button onclick="randomSimSubject()" class="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 font-extrabold text-xs transition shrink-0">
+            🎲 Tirer un sujet au sort
+          </button>
+        </div>
+
+        <div id="sim-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-4">
+              <div class="flex items-center justify-between border-b border-stone-200/80 pb-3">
+                <span id="sim-cat-pill" class="text-xs font-extrabold uppercase bg-emerald-50 text-[#14532D] border border-emerald-200 px-3 py-1 rounded-full">Catégorie</span>
+                <span id="sim-time-pill" class="text-xs font-bold text-stone-500">Durée : 45 min</span>
+              </div>
+              <h3 id="sim-main-title" class="font-serif-title text-xl font-bold text-stone-900"></h3>
+              <div id="sim-prompt-box" class="bg-[#FAF7F2] border border-[#E6E0D4] rounded-2xl p-5 text-sm text-stone-800 whitespace-pre-line leading-relaxed"></div>
+            </div>
+
+            <div class="paper-card rounded-3xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-sm font-extrabold text-stone-900">✍️ Brouillon & Plan de réponse (Sauvegardé automatiquement)</label>
+                <span id="sim-word-count" class="text-xs font-bold text-[#14532D]">0 mot</span>
+              </div>
+              <textarea id="sim-draft-area" rows="8" oninput="saveSimDraft()" placeholder="Rédige ici ton plan détaillé, ton introduction, ton essai en anglais ou la trame de ta séance..." class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-4 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]"></textarea>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-[#18261E] text-white rounded-3xl p-6 shadow-md text-center space-y-4">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-200">Minuteur Officiel de l'Épreuve</div>
+              <div id="sim-clock" class="font-serif-title text-4xl font-bold text-amber-300">00:45:00</div>
+              <div class="flex justify-center gap-2">
+                <button onclick="startSimClock()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs transition">▶ Démarrer</button>
+                <button onclick="pauseSimClock()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">⏸ Pause</button>
+                <button onclick="resetSimClock()" class="px-4 py-2 rounded-xl bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 font-bold text-xs transition">↺ Réinitialiser</button>
+              </div>
+            </div>
+
+            <div class="paper-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif-title text-base font-bold text-stone-900">Grille d'Auto-Correction du Jury</h4>
+                <span id="sim-criteria-count" class="text-xs font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 rounded-full">0 / 5</span>
+              </div>
+              <div id="sim-criteria-box" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOUS-MODULE B : 15 CAS PRATIQUES ORAL 2 -->
+      <div id="sim-subview-cas" class="hidden space-y-6">
+        <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F3EDE0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="bg-amber-100 text-amber-900 border border-amber-300/60 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Oral 2 • 15 Mises en Situation Réalistes</span>
+            <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-stone-900">Simulateur Oral 2 — Cas Pratiques CSE, Laïcité, Inclusion & EPS</h2>
+            <p class="text-xs sm:text-sm text-stone-600 max-w-2xl">
+              Entraîne-toi en 5 minutes à structurer ta réponse selon la méthode institutionnelle en 4 temps : 1. Cadre légal ➔ 2. Action immédiate en classe ➔ 3. Coéducation différée avec les parents ➔ 4. Équipe, Directeur & IEN.
+            </p>
+          </div>
+          <button onclick="randomCasPratique()" class="px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white font-extrabold text-xs shadow-xs transition shrink-0">
+            🎲 Tirer un cas au sort
+          </button>
+        </div>
+
+        <div id="cas-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-4">
+              <div class="flex items-center justify-between border-b border-stone-200/80 pb-3">
+                <span id="cas-cat-pill" class="text-xs font-extrabold uppercase bg-emerald-50 text-[#14532D] border border-emerald-200 px-3 py-1 rounded-full">Catégorie</span>
+                <span id="cas-num-pill" class="text-xs font-bold text-stone-400">Cas 1 / 15</span>
+              </div>
+              <h3 id="cas-main-title" class="font-serif-title text-lg sm:text-xl font-bold text-stone-900"></h3>
+              <div id="cas-situation-box" class="bg-amber-50/60 border border-amber-200/80 rounded-2xl p-5 text-sm text-stone-900 font-medium leading-relaxed"></div>
+            </div>
+
+            <div class="paper-card rounded-3xl p-6 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs sm:text-sm font-extrabold text-stone-900">📝 Mes notes de réponse en 4 étapes (Sauvegardées)</label>
+                <button onclick="toggleCasSolution()" id="btn-toggle-cas-sol" class="px-3.5 py-2 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white text-xs font-extrabold transition">
+                  👁️ Afficher le Corrigé Institutionnel en 4 Étapes
+                </button>
+              </div>
+              <textarea id="cas-draft-area" rows="6" oninput="saveCasDraft()" placeholder="1. Cadre légal : ...\n2. Action immédiate en classe : ...\n3. Gestion différée parents : ...\n4. Équipe, Directeur & IEN : ..." class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-4 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]"></textarea>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-[#18261E] text-white rounded-3xl p-6 shadow-md text-center space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-200">⏱️ Chrono Réponse Cas Pratique (5 min)</div>
+              <div id="cas-clock" class="font-serif-title text-3xl font-bold text-amber-300">05:00</div>
+              <div class="flex justify-center gap-2">
+                <button onclick="startCasClock()" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs">▶ Démarrer</button>
+                <button onclick="pauseCasClock()" class="px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs">⏸ Pause</button>
+                <button onclick="resetCasClock()" class="px-3.5 py-1.5 rounded-xl bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 font-bold text-xs">↺ 5:00</button>
+              </div>
+            </div>
+
+            <div id="cas-solution-box" class="hidden paper-card rounded-3xl border-2 border-emerald-600/40 p-6 space-y-3">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full inline-block">
+                ✔ Réponse Institutionnelle Attendue par le Jury (4 Temps)
+              </div>
+              <div class="space-y-3 text-sm leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E6E0D4]">
+                  <div class="font-extrabold text-stone-900">1. ⚖️ Cadre légal & réglementaire :</div>
+                  <p id="cas-sol-1" class="text-stone-700 mt-1"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E6E0D4]">
+                  <div class="font-extrabold text-emerald-900">2. 🏫 Action immédiate en classe (Protection & Variable didactique) :</div>
+                  <p id="cas-sol-2" class="text-stone-700 mt-1 whitespace-pre-line"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E6E0D4]">
+                  <div class="font-extrabold text-amber-900">3. 🤝 Gestion différée avec les parents (Coéducation & Fermeté) :</div>
+                  <p id="cas-sol-3" class="text-stone-700 mt-1"></p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#E6E0D4]">
+                  <div class="font-extrabold text-indigo-900">4. 🏛️ Travail en équipe, Directeur & Remontée IEN :</div>
+                  <p id="cas-sol-4" class="text-stone-700 mt-1"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOUS-MODULE C : CONSTRUCTEUR DE PITCH 5 MIN (STAR) -->
+      <div id="sim-subview-pitch" class="hidden space-y-6">
+        <div class="paper-card rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-white via-[#FCFBF8] to-[#F3EDE0] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="bg-amber-100 text-amber-900 border border-amber-300/60 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">Spécifique 3e Concours • Oral 2 (5 min = 450 à 500 mots)</span>
+            <h2 class="font-serif-title text-xl sm:text-2xl font-bold text-stone-900">Constructeur Interactif de Pitch 5 min (Méthode STAR ➔ Référentiel PE 2013)</h2>
+            <p class="text-xs sm:text-sm text-stone-600 max-w-3xl">
+              Valorise tes expériences du secteur privé selon la méthode STAR, relie-les aux compétences officielles du Professeur des Écoles (P3, P4, P5, CC6, CC11), génère ton script et entraîne-toi avec le chronomètre par paliers.
+            </p>
+          </div>
+          <button onclick="generatePitchFromBuilder()" class="px-4 py-2.5 rounded-xl bg-[#14532D] hover:bg-[#166534] text-white font-extrabold text-xs shadow-xs transition shrink-0">
+            ✨ Assembler & Mettre à jour mon Pitch
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="paper-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-800">Bloc 1 • 0'00 – 0'45 (~75 mots)</span>
+                <span class="text-xs font-bold text-stone-400">Accroche & Fil conducteur</span>
+              </div>
+              <textarea id="pitch-b1" rows="3" oninput="savePitchFields()" class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-3.5 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]"></textarea>
+            </div>
+
+            <div class="paper-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-900">Bloc 2 • 0'45 – 2'15 (~180 mots)</span>
+                <span class="text-xs font-bold text-stone-400">3 Compétences Transférables (STAR ➔ P3, P4, P5, CC6, CC11)</span>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="text-xs font-bold text-stone-700">★ Compétence STAR 1 : Gestion de projet & Planification ➔ P3 (Concevoir et animer les séquences)</label>
+                  <textarea id="pitch-star1" rows="2" oninput="savePitchFields()" class="w-full mt-1 rounded-xl border border-[#D6CFC2] bg-[#FAF7F2] p-3 text-sm text-stone-800 focus:outline-none focus:border-[#14532D]"></textarea>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-stone-700">★ Compétence STAR 2 : Analyse d'indicateurs & Diagnostic ➔ P5 (Évaluer les progrès et différencier)</label>
+                  <textarea id="pitch-star2" rows="2" oninput="savePitchFields()" class="w-full mt-1 rounded-xl border border-[#D6CFC2] bg-[#FAF7F2] p-3 text-sm text-stone-800 focus:outline-none focus:border-[#14532D]"></textarea>
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-stone-700">★ Compétence STAR 3 : Communication, Écoute & Équipe ➔ CC6 / CC11 / P4 (Coéducation, PPRE, climat)</label>
+                  <textarea id="pitch-star3" rows="2" oninput="savePitchFields()" class="w-full mt-1 rounded-xl border border-[#D6CFC2] bg-[#FAF7F2] p-3 text-sm text-stone-800 focus:outline-none focus:border-[#14532D]"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="paper-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-900">Bloc 3 • 2'15 – 3'45 (~140 mots)</span>
+                <span class="text-xs font-bold text-stone-400">Basculement vers le Service Public & Immersion Terrain</span>
+              </div>
+              <textarea id="pitch-b3" rows="3" oninput="savePitchFields()" class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-3.5 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]"></textarea>
+            </div>
+
+            <div class="paper-card rounded-3xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-purple-50 text-purple-900">Bloc 4 • 3'45 – 5'00 (~90 mots)</span>
+                <span class="text-xs font-bold text-stone-400">Projection en Fonctionnaire Stagiaire & Loyauté Républicaine</span>
+              </div>
+              <textarea id="pitch-b4" rows="3" oninput="savePitchFields()" class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-3.5 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]"></textarea>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-[#18261E] text-white rounded-3xl p-6 shadow-md space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-200">🎙️ Chronomètre Pitch Officiel (5 min)</span>
+                <span id="pitch-phase-badge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-300 text-stone-950">Prêt (0'00)</span>
+              </div>
+              <div id="pitch-clock" class="font-serif-title text-4xl font-bold text-center text-amber-300">00:00 / 05:00</div>
+
+              <div class="grid grid-cols-4 gap-1.5 text-[10px] font-bold text-center">
+                <div id="p-step-1" class="p-1.5 rounded-lg bg-white/10 text-stone-200">1. Accroche<br>0'00–0'45</div>
+                <div id="p-step-2" class="p-1.5 rounded-lg bg-white/10 text-stone-200">2. STAR<br>0'45–2'15</div>
+                <div id="p-step-3" class="p-1.5 rounded-lg bg-white/10 text-stone-200">3. Sens Public<br>2'15–3'45</div>
+                <div id="p-step-4" class="p-1.5 rounded-lg bg-white/10 text-stone-200">4. Stagiaire<br>3'45–5'00</div>
+              </div>
+
+              <div class="flex justify-center gap-2">
+                <button onclick="startPitchClock()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-extrabold text-xs">▶ Lancer l'oral</button>
+                <button onclick="pausePitchClock()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs">⏸ Pause</button>
+                <button onclick="resetPitchClock()" class="px-4 py-2 rounded-xl bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 font-bold text-xs">↺ 0:00</button>
+              </div>
+            </div>
+
+            <div class="paper-card rounded-3xl p-6 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-serif-title text-base font-bold text-stone-900">📄 Script Complet Assemblé</h4>
+                <span id="pitch-total-words" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800">0 mot</span>
+              </div>
+              <textarea id="pitch-final-script" rows="14" oninput="savePitchFinalScript()" class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-4 text-sm leading-relaxed text-stone-800 focus:outline-none focus:border-[#14532D]"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[#E6E0D4] bg-[#F4EFE6]/60 py-6 mt-16">
+    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-stone-500">
+      L'Atelier CRPE 2027 — Troisième Concours (Arrêté du 20 août 2026 • Programme Cycle 4) • Sauvegarde locale automatique sur ton Mac.
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIQUE APPLICATIVE, PARSEUR ÉDITORIAL & MODULE ANNALES 2027          -->
+  <!-- ===================================================================== -->
+  <script>
+    const LS_KEY = 'CRPE_2027_COACHING_FULL_STATE_V1';
+
+    const SUBJECT_THEMES = {
+      Francais: {
+        label: 'Français (Écrit 1 & Oral 1)',
+        short: 'Français',
+        icon: '📕',
+        pill: 'bg-rose-50 text-rose-900 border-rose-200',
+        activeBtn: 'bg-rose-800 text-white shadow-xs',
+        bar: 'bg-rose-700',
+        accentBorder: 'border-l-rose-700'
+      },
+      Maths: {
+        label: 'Mathématiques (Cycle 4)',
+        short: 'Mathématiques',
+        icon: '📘',
+        pill: 'bg-indigo-50 text-indigo-900 border-indigo-200',
+        activeBtn: 'bg-indigo-800 text-white shadow-xs',
+        bar: 'bg-indigo-700',
+        accentBorder: 'border-l-indigo-700'
+      },
+      HG_EMC: {
+        label: 'Histoire-Géo-EMC (Option A)',
+        short: 'Histoire-Géo-EMC',
+        icon: '📙',
+        pill: 'bg-amber-50 text-amber-900 border-amber-200',
+        activeBtn: 'bg-amber-800 text-white shadow-xs',
+        bar: 'bg-amber-600',
+        accentBorder: 'border-l-amber-600'
+      },
+      Arts: {
+        label: 'Arts & Histoire des Arts (Option C)',
+        short: 'Arts & Musique',
+        icon: '🎨',
+        pill: 'bg-purple-50 text-purple-900 border-purple-200',
+        activeBtn: 'bg-purple-800 text-white shadow-xs',
+        bar: 'bg-purple-700',
+        accentBorder: 'border-l-purple-700'
+      },
+      Anglais: {
+        label: 'Anglais Niveau B2 (Option D)',
+        short: 'Anglais B2',
+        icon: '🇬🇧',
+        pill: 'bg-emerald-50 text-emerald-900 border-emerald-200',
+        activeBtn: 'bg-emerald-800 text-white shadow-xs',
+        bar: 'bg-emerald-700',
+        accentBorder: 'border-l-emerald-700'
+      },
+      Oraux: {
+        label: 'Oraux : Leçon, EPS, Pitch & CSE',
+        short: 'Oraux 1 & 2',
+        icon: '🎙️',
+        pill: 'bg-orange-50 text-orange-900 border-orange-200',
+        activeBtn: 'bg-orange-800 text-white shadow-xs',
+        bar: 'bg-orange-600',
+        accentBorder: 'border-l-orange-600'
+      }
+    };
+
+    let appState = {
+      ficheStatus: {},
+      ficheNotes: {},
+      fcStatus: {},
+      qcmStatus: {},
+      simChecks: {},
+      simDrafts: {},
+      activeTab: 'dashboard',
+      ficheFilter: 'ALL',
+      activeFicheId: window.COACH_DATA.fiches[0].id,
+      readerLargeFont: false,
+      readerFullWidth: false,
+      activeAnnaleIdx: 0,
+      annaleSolOpen: {},
+      practiceMode: 'fc',
+      trainingSubj: 'ALL',
+      fcIdx: 0,
+      fcFlipped: false,
+      qcmIdx: 0,
+      qcmSec: 0,
+      simIdx: 0
+    };
+
+    let activeFcPool = [...window.COACH_DATA.flashcards];
+    let activeQcmPool = [...window.COACH_DATA.qcm];
+    let qcmTimerId = null;
+    let simTimerId = null;
+    let simSecLeft = 2700;
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.ficheStatus = parsed.ficheStatus || {};
+          appState.ficheNotes = parsed.ficheNotes || {};
+          appState.fcStatus = parsed.fcStatus || {};
+          appState.qcmStatus = parsed.qcmStatus || {};
+          appState.simChecks = parsed.simChecks || {};
+          appState.simDrafts = parsed.simDrafts || {};
+        }
+      } catch (e) {
+        console.warn('Erreur lecture localStorage:', e);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify({
+          ficheStatus: appState.ficheStatus,
+          ficheNotes: appState.ficheNotes,
+          fcStatus: appState.fcStatus,
+          qcmStatus: appState.qcmStatus,
+          simChecks: appState.simChecks,
+          simDrafts: appState.simDrafts,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (e) {
+        console.warn('Erreur écriture localStorage:', e);
+      }
+      renderDashboard();
+    }
+
+    function exportDataJSON() {
+      const payload = {
+        ficheStatus: appState.ficheStatus,
+        ficheNotes: appState.ficheNotes,
+        fcStatus: appState.fcStatus,
+        qcmStatus: appState.qcmStatus,
+        simChecks: appState.simChecks,
+        simDrafts: appState.simDrafts,
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Sauvegarde_CRPE_2027_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          appState.ficheStatus = data.ficheStatus || {};
+          appState.ficheNotes = data.ficheNotes || {};
+          appState.fcStatus = data.fcStatus || {};
+          appState.qcmStatus = data.qcmStatus || {};
+          appState.simChecks = data.simChecks || {};
+          appState.simDrafts = data.simDrafts || {};
+          saveAppState();
+          renderFichesTab();
+          renderAnnalesTab();
+          renderFc();
+          renderQcm();
+          renderSimulateur();
+          alert('✔ Sauvegarde importée avec succès !');
+        } catch (err) {
+          alert('Erreur : fichier JSON invalide.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('Confirmez-vous la réinitialisation de votre progression ? (Pensez à exporter en JSON avant si besoin)')) return;
+      appState.ficheStatus = {};
+      appState.ficheNotes = {};
+      appState.fcStatus = {};
+      appState.qcmStatus = {};
+      appState.simChecks = {};
+      appState.simDrafts = {};
+      saveAppState();
+      renderFichesTab();
+      renderAnnalesTab();
+      renderFc();
+      renderQcm();
+      renderSimulateur();
+    }
+
+    // --- COMPTE À REBOURS ---
+    function refreshCountdown() {
+      const target = new Date(window.COACH_DATA.meta.dateEcritsISO).getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById('cd-days').textContent = d;
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
+    }
+
+    // --- NAVIGATION ONGLETS ---
+    function switchTab(tab) {
+      appState.activeTab = tab;
+      ['dashboard', 'fiches', 'annales', 'chrono', 'entrainement', 'simulateur'].forEach(t => {
+        const sec = document.getElementById('tab-' + t);
+        const btn = document.getElementById('nav-' + t);
+        if (t === tab) {
+          sec.classList.remove('hidden');
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-2 bg-[#14532D] text-white shadow-xs shrink-0';
+        } else {
+          sec.classList.add('hidden');
+          btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-stone-600 hover:bg-[#EFEAE0] hover:text-stone-900 shrink-0';
+        }
+      });
+
+      if (tab === 'entrainement' && appState.practiceMode === 'qcm') {
+        startQcmChrono();
+      } else {
+        stopQcmChrono();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- CALCULS & RENDU DASHBOARD ---
+    function getSubjectProgress(matiere) {
+      const fList = window.COACH_DATA.fiches.filter(x => x.matiere === matiere);
+      const cList = window.COACH_DATA.flashcards.filter(x => x.matiere === matiere);
+      const qList = window.COACH_DATA.qcm.filter(x => x.matiere === matiere);
+      const total = fList.length + cList.length + qList.length;
+      if (total === 0) return 0;
+
+      let pts = 0;
+      fList.forEach(x => {
+        if (appState.ficheStatus[x.id] === 'acquis') pts += 1;
+        else if (appState.ficheStatus[x.id] === 'encours') pts += 0.5;
+      });
+      cList.forEach(x => {
+        if (appState.fcStatus[x.id] === 'acquis') pts += 1;
+        else if (appState.fcStatus[x.id] === 'encours') pts += 0.5;
+      });
+      qList.forEach(x => {
+        if (appState.qcmStatus[x.id] === 'acquis') pts += 1;
+      });
+      return Math.round((pts / total) * 100);
+    }
+
+    function renderDashboard() {
+      const allStatuses = [
+        ...Object.values(appState.ficheStatus),
+        ...Object.values(appState.fcStatus),
+        ...Object.values(appState.qcmStatus)
+      ];
+      const nbAcquis = allStatuses.filter(s => s === 'acquis').length;
+      const nbEncours = allStatuses.filter(s => s === 'encours').length;
+      const nbArevoir = allStatuses.filter(s => s === 'arevoir').length;
+
+      document.getElementById('kpi-acquis').textContent = nbAcquis;
+      document.getElementById('kpi-encours').textContent = nbEncours;
+      document.getElementById('kpi-arevoir').textContent = nbArevoir;
+
+      const totalItems = window.COACH_DATA.fiches.length + window.COACH_DATA.flashcards.length + window.COACH_DATA.qcm.length;
+      const globalPct = Math.round(((nbAcquis + nbEncours * 0.5) / totalItems) * 100);
+      document.getElementById('global-pct-badge').textContent = `Progression globale : ${globalPct}%`;
+
+      document.getElementById('dashboard-matieres-bars').innerHTML = Object.entries(SUBJECT_THEMES).map(([key, th]) => {
+        const pct = getSubjectProgress(key);
+        const nbFiches = window.COACH_DATA.fiches.filter(x => x.matiere === key).length;
+        const nbFc = window.COACH_DATA.flashcards.filter(x => x.matiere === key).length;
+        return `
+          <button onclick="openSubjectFiches('${key}')" class="paper-card paper-card-hover text-left p-5 rounded-3xl flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-2xl flex items-center justify-center text-lg border ${th.pill}">${th.icon}</span>
+                <div>
+                  <h4 class="font-serif-title text-base font-bold text-stone-900">${th.label}</h4>
+                  <p class="text-xs text-stone-500 mt-0.5">${nbFiches} fiches • ${nbFc} flashcards</p>
+                </div>
+              </div>
+              <span class="font-serif-title text-lg font-bold text-stone-800">${pct}%</span>
+            </div>
+            <div class="w-full bg-[#EFECE6] h-2 rounded-full overflow-hidden">
+              <div class="${th.bar} h-full transition-all duration-500" style="width:${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('dashboard-epreuves-grid').innerHTML = window.COACH_DATA.epreuves.map(ep => {
+        const subPcts = ep.matieres.map(m => getSubjectProgress(m));
+        const pct = Math.round(subPcts.reduce((a, b) => a + b, 0) / subPcts.length);
+        return `
+          <div class="p-5 rounded-2xl border border-[#E6E0D4] bg-[#FAF7F2] flex flex-col justify-between gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-[#D6CFC2] text-stone-800">
+                  ${ep.code} • Coeff. ${ep.coeff} (${ep.points} pts)
+                </span>
+                <h4 class="font-serif-title text-base font-bold text-stone-900 mt-2">${ep.nom}</h4>
+                <p class="text-xs text-stone-500 mt-0.5">${ep.duree}</p>
+              </div>
+              <span class="font-serif-title text-2xl font-bold text-[#14532D]">${pct}%</span>
+            </div>
+            <div>
+              <div class="w-full bg-[#E6E0D4] h-2 rounded-full overflow-hidden">
+                <div class="bg-[#14532D] h-full transition-all duration-500" style="width:${pct}%"></div>
+              </div>
+              <p class="text-xs font-medium text-stone-600 mt-2">⚖️ ${ep.seuil}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSubjectFiches(matiere) {
+      switchTab('fiches');
+      filterFiches(matiere);
+    }
+
+    // =========================================================================
+    // ONGLET 2 : LECTEUR DE FICHES ÉDITORIAL & PARSEUR PÉDAGOGIQUE AVANCÉ
+    // =========================================================================
+    function toggleReaderFontSize() {
+      appState.readerLargeFont = !appState.readerLargeFont;
+      const reader = document.getElementById('fiche-reader');
+      const btn = document.getElementById('btn-font-size');
+      reader.classList.toggle('reader-lg', appState.readerLargeFont);
+      btn.className = appState.readerLargeFont
+        ? 'px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#14532D] text-xs font-bold text-white transition'
+        : 'px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition';
+    }
+
+    function toggleSidebarExpand() {
+      appState.readerFullWidth = !appState.readerFullWidth;
+      const sidebar = document.getElementById('fiches-sidebar-wrap');
+      const reader = document.getElementById('fiche-reader');
+      const btn = document.getElementById('btn-zen-mode');
+
+      if (appState.readerFullWidth) {
+        sidebar.classList.add('lg:hidden');
+        reader.classList.remove('lg:col-span-8');
+        reader.classList.add('lg:col-span-12');
+        btn.innerHTML = '<span>⇥</span> Afficher la liste';
+        btn.className = 'hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#14532D] bg-[#14532D] text-xs font-bold text-white transition';
+      } else {
+        sidebar.classList.remove('lg:hidden');
+        reader.classList.remove('lg:col-span-12');
+        reader.classList.add('lg:col-span-8');
+        btn.innerHTML = '<span>↔</span> Pleine largeur';
+        btn.className = 'hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D6CFC2] bg-white hover:bg-stone-50 text-xs font-bold text-stone-700 transition';
+      }
+    }
+
+    function filterFiches(matiere) {
+      appState.ficheFilter = matiere;
+      document.querySelectorAll('.f-btn').forEach(btn => {
+        if (btn.dataset.f === matiere) {
+          btn.className = 'f-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-[#14532D] text-white shadow-xs transition';
+        } else {
+          btn.className = 'f-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2] transition';
+        }
+      });
+      const list = getFilteredFiches();
+      if (list.length > 0 && !list.some(x => x.id === appState.activeFicheId)) {
+        appState.activeFicheId = list[0].id;
+      }
+      renderFichesTab();
+    }
+
+    function getFilteredFiches() {
+      const q = (document.getElementById('fiche-search-input')?.value || '').trim().toLowerCase();
+      return window.COACH_DATA.fiches.filter(f => {
+        const matchSubj = appState.ficheFilter === 'ALL' || f.matiere === appState.ficheFilter;
+        if (!matchSubj) return false;
+        if (!q) return true;
+        return f.titre.toLowerCase().includes(q) || f.resume.toLowerCase().includes(q) || f.badge.toLowerCase().includes(q);
+      });
+    }
+
+    function selectFiche(id) {
+      appState.activeFicheId = id;
+      renderFichesTab();
+    }
+
+    function setFicheStatus(id, status) {
+      appState.ficheStatus[id] = status;
+      saveAppState();
+      renderFichesTab();
+    }
+
+    function saveFicheNote(id) {
+      const val = document.getElementById('fiche-note-textarea').value;
+      appState.ficheNotes[id] = val;
+      saveAppState();
+    }
+
+    /**
+     * Choisit le style de boîte pédagogique selon le marqueur (💡 Intuition, 📐 Règle/Formule, ✏️ Exemple, ⚠️/❌ Piège)
+     */
+    function getSubStepBoxStyle(str) {
+      if (str.includes('💡')) {
+        return 'bg-emerald-50/60 border-emerald-200/90 text-stone-900';
+      }
+      if (str.includes('📐') || str.includes('📍')) {
+        return 'bg-indigo-50/55 border-indigo-200/90 text-stone-900';
+      }
+      if (str.includes('✏️') || str.includes('✔')) {
+        return 'bg-amber-50/65 border-amber-200/90 text-stone-900';
+      }
+      if (str.includes('⚠️') || str.includes('❌')) {
+        return 'bg-rose-50/65 border-rose-200/90 text-stone-900';
+      }
+      return 'bg-[#FAF7F2] border-[#EAE4D8] text-stone-800';
+    }
+
+    /**
+     * Transforme un point brut de fiche en bloc éditorial aéré, hiérarchisé et visuel
+     */
+    function formatEditorialPoint(rawText, theme) {
+      let text = rawText.replace(/->/g, '➔');
+
+      // Détecter l'intitulé principal avant le premier " : "
+      let leadTitle = '';
+      let bodyText = text;
+      const colonIdx = text.indexOf(' : ');
+      if (colonIdx > 2 && colonIdx < 105) {
+        leadTitle = text.slice(0, colonIdx).trim();
+        bodyText = text.slice(colonIdx + 3).trim();
+      }
+
+      // Cas 1 : Schéma d'étapes en cascade (⬇) ou frise d'évolution pure (➔ sans numérotation 1. 2.)
+      const hasDownArrows = bodyText.includes('⬇');
+      const isEvolutionChain = !/(?:^|\s)1\.\s/.test(bodyText) && bodyText.split('➔').length >= 4 && bodyText.length < 360;
+
+      let formattedBody = '';
+      if (hasDownArrows || isEvolutionChain) {
+        const sep = hasDownArrows ? '⬇' : '➔';
+        const steps = bodyText.split(sep).map(s => s.trim()).filter(Boolean);
+        formattedBody = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+            ${steps.map((st, i) => `
+              <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#E2DACB] flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-[#14532D] text-amber-200 font-serif-title font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  ${i + 1}
+                </span>
+                <div class="text-stone-800 text-[14.5px] leading-relaxed font-medium fiche-point-body">
+                  ${highlightKeywords(st)}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (/(?:^|\s)1\.\s/.test(bodyText) && /(?:^|\s)2\.\s/.test(bodyText)) {
+        // Cas 2 : Étapes numérotées (1. 💡 ... 2. 📐 ... 3. ✏️ ...)
+        const parts = bodyText.split(/(?=(?:^|\s)[1-9]\.\s)/).map(s => s.trim()).filter(Boolean);
+        formattedBody = `
+          <div class="grid grid-cols-1 gap-2.5 mt-3">
+            ${parts.map(part => {
+              const cleaned = part.replace(/[;➔]\s*$/, '');
+              const boxStyle = getSubStepBoxStyle(cleaned);
+              return `
+                <div class="p-3.5 sm:p-4 rounded-xl border ${boxStyle} text-[15px] leading-[1.78] fiche-point-body">
+                  ${highlightKeywords(cleaned)}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (bodyText.split(' ; ').length >= 3 && bodyText.length > 170) {
+        // Cas 3 : Liste de points séparés par " ; "
+        const subItems = bodyText.split(' ; ').map(s => s.trim()).filter(Boolean);
+        formattedBody = `
+          <ul class="space-y-2 mt-2.5">
+            ${subItems.map(item => `
+              <li class="flex items-start gap-2.5 text-stone-800 text-[15px] leading-[1.78] fiche-point-body">
+                <span class="text-amber-700 font-bold mt-0.5">•</span>
+                <span>${highlightKeywords(item)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+      } else {
+        formattedBody = `
+          <div class="text-stone-800 text-[15.5px] leading-[1.82] fiche-point-body ${leadTitle ? 'mt-1.5' : ''}">
+            ${highlightKeywords(bodyText)}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="p-5 sm:p-6 rounded-2xl bg-white border border-[#EAE4D7] border-l-4 ${theme.accentBorder} shadow-2xs">
+          ${leadTitle ? `
+            <div class="font-serif-title font-bold text-stone-950 text-base sm:text-[17px] flex items-center gap-2">
+              <span>${leadTitle}</span>
+            </div>
+          ` : ''}
+          ${formattedBody}
+        </div>
+      `;
+    }
+
+    function highlightKeywords(str) {
+      return str
+        .replace(/➔/g, '<span class="text-amber-700 font-extrabold mx-1">➔</span>')
+        .replace(/\b(PRONOM RELATIF|CONJONCTION DE SUBORDINATION|TOUJOURS INVARIABLE|MOYENNE HARMONIQUE|STRICTE NEUTRALITÉ|OBJECTIF D'APPRENTISSAGE|TABLE D'APPUI|MANIPULER|VERBALISER|ABSTRAIRE|CONTRAPPOSTO|FIGURALISME|RITORNELLO|ANALOGON|MÉDIATION TECHNIQUE ORIENTÉE|FRÉQUENTER|PRATIQUER|APPROPRIER|BERNARD RÉQUILLART)\b/g,
+          '<span class="px-1.5 py-0.5 rounded bg-amber-100/90 text-amber-950 font-extrabold text-[13px]">$1</span>');
+    }
+
+    function renderFichesTab() {
+      const list = getFilteredFiches();
+      const sidebar = document.getElementById('fiches-sidebar');
+
+      sidebar.innerHTML = list.map(f => {
+        const st = appState.ficheStatus[f.id];
+        const th = SUBJECT_THEMES[f.matiere] || SUBJECT_THEMES.Francais;
+        const isEtalon = f.id.includes('ETALON');
+
+        const pill = st === 'acquis'
+          ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">✔ Maîtrisé</span>'
+          : st === 'encours'
+          ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">⏳ En cours</span>'
+          : st === 'arevoir'
+          ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">🔁 À revoir</span>'
+          : '<span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-500">À lire</span>';
+
+        const active = f.id === appState.activeFicheId;
+        return `
+          <button onclick="selectFiche('${f.id}')" class="w-full text-left p-4 rounded-2xl border transition ${
+            active
+              ? 'border-[#14532D] bg-[#F2F7F4] shadow-xs ring-1 ring-[#14532D]/20'
+              : 'border-[#E6E0D4] bg-white hover:bg-[#FAF7F2]'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md border ${th.pill}">
+                ${th.icon} ${isEtalon ? '★ Fiche Maîtresse' : th.short}
+              </span>
+              ${pill}
+            </div>
+            <div class="font-serif-title text-sm font-bold text-stone-900 mt-2 leading-snug">
+              ${f.titre.replace(/^★\s*/, '')}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activeFiche = window.COACH_DATA.fiches.find(f => f.id === appState.activeFicheId) || list[0];
+      if (!activeFiche) {
+        document.getElementById('fiche-reader').innerHTML = `<p class="text-sm text-stone-500">Aucune fiche ne correspond à ta recherche.</p>`;
+        return;
+      }
+
+      const th = SUBJECT_THEMES[activeFiche.matiere] || SUBJECT_THEMES.Francais;
+      const curStatus = appState.ficheStatus[activeFiche.id] || '';
+      const curNote = appState.ficheNotes[activeFiche.id] || '';
+
+      document.getElementById('fiche-reader').innerHTML = `
+        <div class="border-b border-[#E6E0D4] pb-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border ${th.pill}">
+              ${th.icon} ${activeFiche.badge}
+            </span>
+
+            <div class="flex items-center gap-1.5">
+              <button onclick="setFicheStatus('${activeFiche.id}', 'arevoir')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                curStatus === 'arevoir' ? 'bg-rose-700 text-white shadow-xs' : 'bg-rose-50 text-rose-900 border border-rose-200 hover:bg-rose-100'
+              }">🔁 À revoir</button>
+              <button onclick="setFicheStatus('${activeFiche.id}', 'encours')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                curStatus === 'encours' ? 'bg-amber-500 text-stone-950 shadow-xs' : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'
+              }">⏳ En cours</button>
+              <button onclick="setFicheStatus('${activeFiche.id}', 'acquis')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${
+                curStatus === 'acquis' ? 'bg-[#14532D] text-white shadow-xs' : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+              }">✔ Maîtrisé</button>
+            </div>
+          </div>
+
+          <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+            ${activeFiche.titre}
+          </h2>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-[#E6E0D4] text-sm sm:text-[15px] text-stone-700 leading-relaxed">
+            <span class="font-extrabold uppercase tracking-wider text-[11px] text-stone-400 block mb-1">Synthèse du programme</span>
+            ${activeFiche.resume}
+          </div>
+
+          ${activeFiche.sections.length > 1 ? `
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mr-1">Sommaire :</span>
+              ${activeFiche.sections.map((sec, idx) => `
+                <a href="#fiche-sec-${idx}" class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F4EFE6] hover:bg-[#E6DEC8] text-stone-800 transition">
+                  ${idx + 1}. ${sec.sousTitre.split('—')[0].trim()}
+                </a>
+              `).join('')}
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="space-y-10">
+          ${activeFiche.sections.map((sec, idx) => `
+            <section id="fiche-sec-${idx}" class="space-y-4 scroll-mt-36">
+              <div class="flex items-center gap-3 border-b border-stone-200/80 pb-2.5">
+                <span class="w-7 h-7 rounded-xl bg-[#14532D] text-amber-200 font-serif-title font-bold text-sm flex items-center justify-center shrink-0">
+                  ${idx + 1}
+                </span>
+                <h3 class="font-serif-title text-lg sm:text-xl font-bold text-stone-900">
+                  ${sec.sousTitre}
+                </h3>
+              </div>
+
+              <div class="space-y-4">
+                ${sec.points.map(p => formatEditorialPoint(p, th)).join('')}
+              </div>
+
+              ${sec.tableHtml ? `
+                <div class="overflow-x-auto mt-4 rounded-2xl border border-[#DFD8CA] bg-white shadow-2xs">
+                  ${sec.tableHtml}
+                </div>
+              ` : ''}
+            </section>
+          `).join('')}
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-r from-amber-50 via-[#FFFDF7] to-amber-50/60 border border-amber-300/80 p-5 sm:p-6 flex items-start gap-4">
+          <div class="w-10 h-10 rounded-2xl bg-amber-200/70 text-amber-950 flex items-center justify-center text-lg shrink-0">
+            💡
+          </div>
+          <div class="space-y-1">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Règle d'or du Jury CRPE</div>
+            <p class="text-sm sm:text-[15.5px] font-medium text-stone-900 leading-relaxed">${activeFiche.regleOr}</p>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-[#E6E0D4] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold uppercase tracking-wider text-stone-500">
+              ✍️ Mon carnet de notes sur cette fiche (Sauvegarde instantanée)
+            </label>
+            <span class="text-[11px] text-stone-400">Fichier source : <code>${activeFiche.fichierMd}</code></span>
+          </div>
+          <textarea id="fiche-note-textarea" rows="4" oninput="saveFicheNote('${activeFiche.id}')" placeholder="Note ici tes moyens mnémotechniques, exemples de séquences ou points à relire la veille de l'écrit..." class="w-full rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] p-4 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]">${curNote}</textarea>
+        </div>
+      `;
+
+      renderLaTeX(document.getElementById('fiche-reader'));
+    }
+
+    // =========================================================================
+    // ONGLET 3 : ANNALES & SUJETS ZÉRO OFFICIELS 2027 (DEVENIR ENSEIGNANT)
+    // =========================================================================
+    function selectAnnale(idx) {
+      appState.activeAnnaleIdx = idx;
+      renderAnnalesTab();
+    }
+
+    function toggleAnnaleQuestionSol(qKey) {
+      appState.annaleSolOpen[qKey] = !appState.annaleSolOpen[qKey];
+      renderAnnalesTab();
+    }
+
+    function toggleAllAnnaleSolutions(openState) {
+      const list = window.COACH_DATA.annalesOfficielles || [];
+      const active = list[appState.activeAnnaleIdx];
+      if (!active) return;
+      active.questions.forEach((_, i) => {
+        appState.annaleSolOpen[`${active.id}_Q${i}`] = openState;
+      });
+      renderAnnalesTab();
+    }
+
+    function saveAnnaleDraft(qKey, val) {
+      appState.simDrafts[qKey] = val;
+      saveAppState();
+    }
+
+    function renderAnnalesTab() {
+      const list = window.COACH_DATA.annalesOfficielles || [];
+      if (!list.length) return;
+      const active = list[appState.activeAnnaleIdx] || list[0];
+      const th = SUBJECT_THEMES[active.matiere] || SUBJECT_THEMES.Francais;
+
+      document.getElementById('annales-selector-grid').innerHTML = list.map((an, i) => {
+        const t = SUBJECT_THEMES[an.matiere] || SUBJECT_THEMES.Francais;
+        const isSel = i === appState.activeAnnaleIdx;
+        return `
+          <button onclick="selectAnnale(${i})" class="text-left p-4 sm:p-5 rounded-3xl border transition ${
+            isSel
+              ? 'border-[#14532D] bg-[#F2F7F4] shadow-xs ring-1 ring-[#14532D]/20'
+              : 'border-[#E6E0D4] bg-white hover:bg-[#FAF7F2]'
+          }">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${t.pill}">
+                ${t.icon} ${an.badge}
+              </span>
+            </div>
+            <h3 class="font-serif-title text-sm sm:text-base font-bold text-stone-900 mt-2 leading-snug">
+              ${an.titre}
+            </h3>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('annale-viewer').innerHTML = `
+        <!-- En-tête & Corpus officiel de l'Annale -->
+        <div class="paper-card rounded-3xl p-6 sm:p-9 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6E0D4] pb-4">
+            <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border ${th.pill}">
+              ${th.icon} ${active.badge}
+            </span>
+            <span class="text-xs font-semibold text-stone-500">${active.sourceOfficielle}</span>
+          </div>
+
+          <h3 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+            ${active.titre}
+          </h3>
+
+          <p class="text-sm sm:text-[15px] text-stone-600 leading-relaxed">
+            ${active.contexte}
+          </p>
+
+          <!-- Texte ou Dossier support -->
+          <div class="rounded-2xl bg-[#FAF7F2] border border-[#DFD8CA] p-5 sm:p-7 space-y-2.5">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#14532D]">
+              📄 ${active.texteSupportTitre}
+            </div>
+            <div class="font-editorial text-[15.5px] sm:text-base text-stone-900 whitespace-pre-line leading-[1.85]">
+              ${active.texteSupport}
+            </div>
+          </div>
+        </div>
+
+        <!-- Liste des Questions / Exercices avec Brouillon + Corrigé Officiel Détaillé -->
+        <div class="space-y-5">
+          ${active.questions.map((q, idx) => {
+            const qKey = `${active.id}_Q${idx}`;
+            const isOpen = !!appState.annaleSolOpen[qKey];
+            const draft = appState.simDrafts[qKey] || '';
+            return `
+              <div class="paper-card rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#EFECE6] pb-4">
+                  <div class="flex items-center gap-3">
+                    <span class="w-8 h-8 rounded-xl bg-[#14532D] text-amber-200 font-serif-title font-bold text-sm flex items-center justify-center shrink-0">
+                      ${idx + 1}
+                    </span>
+                    <h4 class="font-serif-title text-lg sm:text-xl font-bold text-stone-900">${q.num}</h4>
+                  </div>
+                  <button onclick="toggleAnnaleQuestionSol('${qKey}')" class="px-4 py-2 rounded-xl text-xs font-extrabold transition self-start sm:self-auto ${
+                    isOpen
+                      ? 'bg-stone-200 text-stone-800 hover:bg-stone-300'
+                      : 'bg-[#14532D] text-white hover:bg-[#166534] shadow-xs'
+                  }">
+                    ${isOpen ? '🙈 Masquer le corrigé officiel' : '👁️ Afficher le corrigé officiel pas à pas'}
+                  </button>
+                </div>
+
+                <!-- Énoncé de la question -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-[#FAF7F2] border border-[#E6E0D4] text-sm sm:text-[15.5px] text-stone-900 font-medium whitespace-pre-line leading-relaxed">
+                  ${q.enonce}
+                </div>
+
+                <!-- Zone de réponse personnelle -->
+                <div class="space-y-1.5">
+                  <label class="text-xs font-bold uppercase tracking-wider text-stone-400">✍️ Ma réponse / Mon brouillon d'entraînement (Sauvegardé)</label>
+                  <textarea rows="3" oninput="saveAnnaleDraft('${qKey}', this.value)" placeholder="Rédige ici ta réponse ou tes calculs avant de vérifier le corrigé officiel..." class="w-full rounded-2xl border border-[#D6CFC2] bg-white p-3.5 text-sm text-stone-800 leading-relaxed focus:outline-none focus:border-[#14532D]">${draft}</textarea>
+                </div>
+
+                <!-- Corrigé officiel pas à pas -->
+                ${isOpen ? `
+                  <div class="rounded-2xl bg-emerald-50/55 border-2 border-emerald-600/35 p-5 sm:p-7 space-y-3">
+                    <div class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-950 bg-emerald-100/90 px-3 py-1 rounded-full">
+                      <span>✔</span> Corrigé Officiel & Attendus du Jury CRPE
+                    </div>
+                    <div class="text-sm sm:text-[15.5px] text-stone-900 whitespace-pre-line leading-[1.85]">
+                      ${q.corrige}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      renderLaTeX(document.getElementById('annale-viewer'));
+    }
+
+    function renderLaTeX(el) {
+      if (!el) return;
+      const run = () => {
+        if (window.renderMathInElement) {
+          window.renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      };
+      if (window.renderMathInElement) run();
+      else setTimeout(run, 250);
+    }
+
+    // --- ONGLET 4 : FRISE CHRONOLOGIQUE HISTOIRE & ARTS ---
+    function renderChronologie() {
+      document.getElementById('chrono-timeline').innerHTML = window.COACH_DATA.chronologieHistoireArts.map(item => `
+        <div class="paper-card rounded-3xl p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-4 space-y-2 lg:pr-5 border-b lg:border-b-0 lg:border-r border-[#E6E0D4] pb-4 lg:pb-0">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 inline-block">
+              ${item.periode}
+            </span>
+            <div class="font-serif-title text-base font-bold text-stone-900 pt-1">📅 ${item.dateHistoire}</div>
+            <p class="text-sm text-stone-600 leading-relaxed">${item.repereHistoire}</p>
+          </div>
+          <div class="lg:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-serif-title text-lg font-bold text-stone-900">🎨 ${item.oeuvreTitre}</h3>
+              <span class="text-xs font-bold text-purple-900 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">${item.artiste}</span>
+            </div>
+            <div class="text-sm sm:text-[15px] text-stone-800 leading-relaxed bg-[#FAF7F2] p-4 rounded-2xl border border-[#E6E0D4]">
+              <strong class="text-[#14532D] font-extrabold">Clés d'analyse (Pont Histoire ↔ Arts) :</strong> ${item.clesAnalyse}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- ONGLET 5 : FLASHCARDS & QCM ---
+    function switchPracticeMode(mode) {
+      appState.practiceMode = mode;
+      const bFc = document.getElementById('btn-mode-fc');
+      const bQcm = document.getElementById('btn-mode-qcm');
+      const vFc = document.getElementById('subview-fc');
+      const vQcm = document.getElementById('subview-qcm');
+
+      if (mode === 'fc') {
+        bFc.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#14532D] text-white shadow-xs transition';
+        bQcm.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2] transition';
+        vFc.classList.remove('hidden');
+        vQcm.classList.add('hidden');
+        stopQcmChrono();
+        renderFc();
+      } else {
+        bQcm.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#14532D] text-white shadow-xs transition';
+        bFc.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2] transition';
+        vQcm.classList.remove('hidden');
+        vFc.classList.add('hidden');
+        renderQcm();
+        startQcmChrono();
+      }
+    }
+
+    function setTrainingSubj(subj) {
+      appState.trainingSubj = subj;
+      document.querySelectorAll('.ts-btn').forEach(btn => {
+        if (btn.dataset.ts === subj) {
+          btn.className = 'ts-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-stone-900 text-white';
+        } else {
+          btn.className = 'ts-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2]';
+        }
+      });
+
+      activeFcPool = subj === 'ALL'
+        ? [...window.COACH_DATA.flashcards]
+        : window.COACH_DATA.flashcards.filter(x => x.matiere === subj);
+      activeQcmPool = subj === 'ALL'
+        ? [...window.COACH_DATA.qcm]
+        : window.COACH_DATA.qcm.filter(x => x.matiere === subj);
+
+      appState.fcIdx = 0;
+      appState.qcmIdx = 0;
+      renderFc();
+      renderQcm();
+    }
+
+    function renderFc() {
+      if (activeFcPool.length === 0) return;
+      const card = activeFcPool[appState.fcIdx];
+      appState.fcFlipped = false;
+      document.getElementById('fc-3d-box').classList.remove('is-flipped');
+      document.getElementById('fc-pos-label').textContent = `Carte ${appState.fcIdx + 1} / ${activeFcPool.length} (${card.id})`;
+      document.getElementById('fc-front-cat').textContent = card.cat;
+      document.getElementById('fc-back-cat').textContent = card.cat + ' — Réponse';
+      document.getElementById('fc-front-q').textContent = card.q;
+      document.getElementById('fc-back-a').textContent = card.a;
+
+      const pill = document.getElementById('fc-state-pill');
+      const st = appState.fcStatus[card.id];
+      if (st === 'acquis') {
+        pill.textContent = '✔ Acquis';
+        pill.className = 'px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-900 font-extrabold';
+      } else if (st === 'encours') {
+        pill.textContent = '⏳ En cours';
+        pill.className = 'px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold';
+      } else if (st === 'arevoir') {
+        pill.textContent = '🔁 À revoir';
+        pill.className = 'px-3 py-0.5 rounded-full bg-rose-100 text-rose-900 font-extrabold';
+      } else {
+        pill.textContent = 'Non évaluée';
+        pill.className = 'px-3 py-0.5 rounded-full bg-stone-200 text-stone-700';
+      }
+      renderLaTeX(document.getElementById('subview-fc'));
+    }
+
+    function toggleFlipCard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      document.getElementById('fc-3d-box').classList.toggle('is-flipped', appState.fcFlipped);
+    }
+
+    function stepFc(delta) {
+      appState.fcIdx = (appState.fcIdx + delta + activeFcPool.length) % activeFcPool.length;
+      renderFc();
+    }
+
+    function shuffleActiveFc() {
+      activeFcPool.sort(() => Math.random() - 0.5);
+      appState.fcIdx = 0;
+      renderFc();
+    }
+
+    function rateFc(status) {
+      const card = activeFcPool[appState.fcIdx];
+      appState.fcStatus[card.id] = status;
+      saveAppState();
+      stepFc(1);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (appState.activeTab === 'entrainement' && appState.practiceMode === 'fc') {
+        if (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT') return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          toggleFlipCard();
+        } else if (e.code === 'ArrowRight') {
+          stepFc(1);
+        } else if (e.code === 'ArrowLeft') {
+          stepFc(-1);
+        }
+      }
+    });
+
+    // --- QCM CHRONOMÉTRÉ ---
+    function startQcmChrono() {
+      stopQcmChrono();
+      appState.qcmSec = 0;
+      updateQcmChronoUI();
+      qcmTimerId = setInterval(() => {
+        appState.qcmSec++;
+        updateQcmChronoUI();
+      }, 1000);
+    }
+
+    function stopQcmChrono() {
+      if (qcmTimerId) {
+        clearInterval(qcmTimerId);
+        qcmTimerId = null;
+      }
+    }
+
+    function updateQcmChronoUI() {
+      if (activeQcmPool.length === 0) return;
+      const q = activeQcmPool[appState.qcmIdx];
+      const el = document.getElementById('qcm-chrono-text');
+      el.textContent = `${appState.qcmSec}s / ${q.temps}s`;
+      el.className = appState.qcmSec <= q.temps
+        ? 'text-sm font-extrabold text-[#14532D]'
+        : 'text-sm font-extrabold text-rose-600';
+    }
+
+    function renderQcm() {
+      if (activeQcmPool.length === 0) return;
+      const q = activeQcmPool[appState.qcmIdx];
+      document.getElementById('qcm-pos-label').textContent = `Question ${appState.qcmIdx + 1} / ${activeQcmPool.length} (${q.id})`;
+      document.getElementById('qcm-cat-label').textContent = q.cat;
+      document.getElementById('qcm-q-text').textContent = q.q;
+      document.getElementById('qcm-exp-box').classList.add('hidden');
+
+      document.getElementById('qcm-choices-box').innerHTML = q.choix.map((ch, idx) => `
+        <button onclick="pickQcmAnswer(${idx})" id="qcm-ch-${idx}" class="w-full text-left p-4 rounded-2xl border border-[#D6CFC2] bg-[#FAF7F2] hover:border-[#14532D] hover:bg-emerald-50/40 transition font-semibold text-sm text-stone-800">
+          ${ch}
+        </button>
+      `).join('');
+
+      if (appState.activeTab === 'entrainement' && appState.practiceMode === 'qcm') {
+        startQcmChrono();
+      }
+      renderLaTeX(document.getElementById('subview-qcm'));
+    }
+
+    function pickQcmAnswer(idx) {
+      stopQcmChrono();
+      const q = activeQcmPool[appState.qcmIdx];
+      const ok = idx === q.rep;
+      appState.qcmStatus[q.id] = ok ? 'acquis' : 'arevoir';
+      saveAppState();
+
+      q.choix.forEach((_, i) => {
+        const b = document.getElementById(`qcm-ch-${i}`);
+        b.disabled = true;
+        if (i === q.rep) {
+          b.className = 'w-full text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-extrabold text-sm text-emerald-950';
+        } else if (i === idx && !ok) {
+          b.className = 'w-full text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-bold text-sm text-rose-950';
+        } else {
+          b.className = 'w-full text-left p-4 rounded-2xl border border-stone-200 bg-stone-50 text-sm text-stone-400';
+        }
+      });
+
+      const box = document.getElementById('qcm-exp-box');
+      const title = document.getElementById('qcm-exp-title');
+      box.classList.remove('hidden');
+      if (ok) {
+        box.className = 'rounded-2xl p-5 space-y-2 bg-emerald-50 border border-emerald-200';
+        title.className = 'font-extrabold text-sm text-emerald-900';
+        title.textContent = `✔ Exact (${appState.qcmSec}s) ! Point méthodologique validé :`;
+      } else {
+        box.className = 'rounded-2xl p-5 space-y-2 bg-rose-50 border border-rose-200';
+        title.className = 'font-extrabold text-sm text-rose-900';
+        title.textContent = `✘ Attention au piège ! Règle officielle à retenir :`;
+      }
+      document.getElementById('qcm-exp-body').textContent = q.exp;
+      renderLaTeX(document.getElementById('qcm-exp-box'));
+    }
+
+    function stepQcm(delta) {
+      appState.qcmIdx = (appState.qcmIdx + delta + activeQcmPool.length) % activeQcmPool.length;
+      renderQcm();
+    }
+
+    // --- ONGLET 6 : SIMULATEUR D'ÉPREUVES ---
+    function selectSimSubject(idx) {
+      appState.simIdx = idx;
+      pauseSimClock();
+      const s = window.COACH_DATA.simulateur[idx];
+      simSecLeft = s.dureeMin * 60;
+      updateSimClockUI();
+      renderSimulateur();
+    }
+
+    function randomSimSubject() {
+      const rnd = Math.floor(Math.random() * window.COACH_DATA.simulateur.length);
+      selectSimSubject(rnd);
+    }
+
+    function saveSimDraft() {
+      const s = window.COACH_DATA.simulateur[appState.simIdx];
+      const text = document.getElementById('sim-draft-area').value;
+      appState.simDrafts[s.id] = text;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('sim-word-count').textContent = `${words} mot${words > 1 ? 's' : ''}`;
+      saveAppState();
+    }
+
+    function toggleSimCheck(simId, i) {
+      const key = `${simId}_${i}`;
+      appState.simChecks[key] = !appState.simChecks[key];
+      saveAppState();
+      renderSimulateur();
+    }
+
+    function renderSimulateur() {
+      const list = window.COACH_DATA.simulateur;
+      const active = list[appState.simIdx];
+
+      document.getElementById('sim-cards-grid').innerHTML = list.map((s, i) => `
+        <button onclick="selectSimSubject(${i})" class="text-left p-4 rounded-2xl border transition ${
+          i === appState.simIdx
+            ? 'border-[#14532D] bg-[#F2F7F4] shadow-xs'
+            : 'border-[#E6E0D4] bg-white hover:bg-[#FAF7F2]'
+        }">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#14532D]">${s.categorie}</div>
+          <div class="font-serif-title text-xs sm:text-sm font-bold text-stone-900 mt-1 line-clamp-2">${s.titre}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('sim-cat-pill').textContent = active.categorie;
+      document.getElementById('sim-time-pill').textContent = `Durée officielle : ${active.dureeMin} min`;
+      document.getElementById('sim-main-title').textContent = active.titre;
+      document.getElementById('sim-prompt-box').textContent = active.sujet;
+
+      const draft = appState.simDrafts[active.id] || '';
+      const area = document.getElementById('sim-draft-area');
+      if (area.value !== draft) area.value = draft;
+      const words = draft.trim() ? draft.trim().split(/\s+/).length : 0;
+      document.getElementById('sim-word-count').textContent = `${words} mot${words > 1 ? 's' : ''}`;
+
+      let checked = 0;
+      document.getElementById('sim-criteria-box').innerHTML = active.grille.map((g, i) => {
+        const key = `${active.id}_${i}`;
+        const isOk = !!appState.simChecks[key];
+        if (isOk) checked++;
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border ${
+            isOk ? 'bg-emerald-50/70 border-emerald-300' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+          } cursor-pointer text-xs sm:text-sm text-stone-800 leading-relaxed">
+            <input type="checkbox" ${isOk ? 'checked' : ''} onchange="toggleSimCheck('${active.id}', ${i})" class="mt-1 rounded text-emerald-700" />
+            <span>${g}</span>
+          </label>
+        `;
+      }).join('');
+
+      document.getElementById('sim-criteria-count').textContent = `${checked} / ${active.grille.length} validés`;
+    }
+
+    function updateSimClockUI() {
+      const h = Math.floor(simSecLeft / 3600);
+      const m = Math.floor((simSecLeft % 3600) / 60);
+      const s = simSecLeft % 60;
+      document.getElementById('sim-clock').textContent =
+        `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startSimClock() {
+      if (simTimerId) return;
+      simTimerId = setInterval(() => {
+        if (simSecLeft > 0) {
+          simSecLeft--;
+          updateSimClockUI();
+        } else {
+          pauseSimClock();
+          alert('⏱️ Temps terminé ! Évaluez votre production avec la grille officielle du jury.');
+        }
+      }, 1000);
+    }
+
+    function pauseSimClock() {
+      if (simTimerId) {
+        clearInterval(simTimerId);
+        simTimerId = null;
+      }
+    }
+
+    function resetSimClock() {
+      pauseSimClock();
+      const s = window.COACH_DATA.simulateur[appState.simIdx];
+      simSecLeft = s.dureeMin * 60;
+      updateSimClockUI();
+    }
+
+    // --- SOUS-MODULES DU SIMULATEUR ---
+    let activeSimModule = 'sujets';
+    let activeCasIdx = 0;
+    let casTimerId = null;
+    let casSecLeft = 300;
+    let casSolVisible = false;
+
+    let pitchTimerId = null;
+    let pitchSecElapsed = 0;
+
+    function switchSimModule(mod) {
+      activeSimModule = mod;
+      ['sujets', 'cas', 'pitch'].forEach(m => {
+        const sub = document.getElementById(`sim-subview-${m}`);
+        const btn = document.getElementById(`btn-sim-mod-${m}`);
+        if (m === mod) {
+          sub.classList.remove('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-[#14532D] text-white shadow-xs transition';
+        } else {
+          sub.classList.add('hidden');
+          btn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#F4EFE6] text-stone-700 hover:bg-[#E8E0D2] transition';
+        }
+      });
+    }
+
+    function selectCasPratique(idx) {
+      activeCasIdx = idx;
+      casSolVisible = false;
+      pauseCasClock();
+      casSecLeft = 300;
+      updateCasClockUI();
+      renderCasPratiques();
+    }
+
+    function randomCasPratique() {
+      const list = window.COACH_DATA.casPratiquesOral2 || [];
+      if (!list.length) return;
+      const rnd = Math.floor(Math.random() * list.length);
+      selectCasPratique(rnd);
+    }
+
+    function toggleCasSolution() {
+      casSolVisible = !casSolVisible;
+      const box = document.getElementById('cas-solution-box');
+      const btn = document.getElementById('btn-toggle-cas-sol');
+      box.classList.toggle('hidden', !casSolVisible);
+      btn.textContent = casSolVisible
+        ? '🙈 Masquer le Corrigé Institutionnel'
+        : '👁️ Afficher le Corrigé Institutionnel en 4 Étapes';
+    }
+
+    function saveCasDraft() {
+      const list = window.COACH_DATA.casPratiquesOral2 || [];
+      const active = list[activeCasIdx];
+      if (!active) return;
+      appState.simDrafts[active.id] = document.getElementById('cas-draft-area').value;
+      saveAppState();
+    }
+
+    function renderCasPratiques() {
+      const list = window.COACH_DATA.casPratiquesOral2 || [];
+      if (!list.length) return;
+      const active = list[activeCasIdx];
+
+      document.getElementById('cas-cards-grid').innerHTML = list.map((c, i) => `
+        <button onclick="selectCasPratique(${i})" class="text-left p-3.5 rounded-2xl border transition ${
+          i === activeCasIdx
+            ? 'border-[#14532D] bg-[#F2F7F4] shadow-2xs'
+            : 'border-[#E6E0D4] bg-white hover:bg-[#FAF7F2]'
+        }">
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#14532D]">${c.categorie}</div>
+          <div class="font-serif-title text-xs sm:text-sm font-bold text-stone-900 mt-1 line-clamp-1">${c.titre}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('cas-cat-pill').textContent = active.categorie;
+      document.getElementById('cas-num-pill').textContent = `Cas ${activeCasIdx + 1} / ${list.length}`;
+      document.getElementById('cas-main-title').textContent = active.titre;
+      document.getElementById('cas-situation-box').textContent = active.situation;
+
+      document.getElementById('cas-sol-1').textContent = active.etape1_cadre;
+      document.getElementById('cas-sol-2').textContent = active.etape2_classe;
+      document.getElementById('cas-sol-3').textContent = active.etape3_parents;
+      document.getElementById('cas-sol-4').textContent = active.etape4_equipe;
+
+      const draft = appState.simDrafts[active.id] || '';
+      const area = document.getElementById('cas-draft-area');
+      if (area.value !== draft) area.value = draft;
+
+      const box = document.getElementById('cas-solution-box');
+      const btn = document.getElementById('btn-toggle-cas-sol');
+      box.classList.toggle('hidden', !casSolVisible);
+      btn.textContent = casSolVisible
+        ? '🙈 Masquer le Corrigé Institutionnel'
+        : '👁️ Afficher le Corrigé Institutionnel en 4 Étapes';
+    }
+
+    function updateCasClockUI() {
+      const m = Math.floor(casSecLeft / 60);
+      const s = casSecLeft % 60;
+      document.getElementById('cas-clock').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startCasClock() {
+      if (casTimerId) return;
+      casTimerId = setInterval(() => {
+        if (casSecLeft > 0) {
+          casSecLeft--;
+          updateCasClockUI();
+        } else {
+          pauseCasClock();
+          casSolVisible = true;
+          renderCasPratiques();
+        }
+      }, 1000);
+    }
+
+    function pauseCasClock() {
+      if (casTimerId) {
+        clearInterval(casTimerId);
+        casTimerId = null;
+      }
+    }
+
+    function resetCasClock() {
+      pauseCasClock();
+      casSecLeft = 300;
+      updateCasClockUI();
+    }
+
+    // --- MODULE C : CONSTRUCTEUR DE PITCH 5 MIN ---
+    const DEFAULT_PITCH_FIELDS = {
+      b1: "Mesdames et Messieurs les membres du jury, mon parcours professionnel de plusieurs années dans le secteur privé peut se résumer autour d'un fil conducteur constant : structurer des projets, accompagner des publics hétérogènes et transmettre des méthodes de travail. Si je me présente aujourd'hui devant vous au troisième concours, c'est au terme d'une démarche mûrie visant à mettre cette maturité professionnelle au service de l'École de la République et de la réussite de chaque élève.",
+      star1: "En premier lieu, la conduite de projets complexes m'a appris à planifier des objectifs à long terme tout en ajustant mes actions aux réalités du terrain. Transposée à la compétence P3 du référentiel de juillet 2013, cette rigueur me permettra de concevoir des programmations annuelles et des séquences d'apprentissage structurées, articulant clairement l'objectif d'apprentissage et les étapes de découverte, d'institutionnalisation et d'entraînement.",
+      star2: "En second lieu, j'ai quotidiennement analysé des indicateurs de suivi pour diagnostiquer des points de blocage et déployer des plans d'action correctifs. En classe, au titre de la compétence P5, cette culture du diagnostic objectif trouvera une traduction immédiate dans l'exploitation fine des évaluations nationales et l'observation des procédures des élèves pour organiser la différenciation pédagogique et animer une table d'appui.",
+      star3: "En troisième lieu, l'animation d'équipes transversales et la conduite d'entretiens exigeants m'ont dotée d'une solide maîtrise de la communication et de la régulation du stress. Au titre des compétences P4, CC6 et CC11, je saurai instaurer un cadre de classe sécurisant et construire une coéducation bienveillante mais ferme avec les familles, notamment lors de la mise en place d'un PPRE ou du travail en équipe pluridisciplinaire avec le RASED et les AESH.",
+      b3: "Pourquoi choisir aujourd'hui le service public d'éducation ? Dans le secteur privé, mon action restait subordonnée à une finalité économique. Or, je souhaite désormais consacrer mon énergie à une mission d'intérêt général fondée sur le principe d'éducabilité de tous les enfants et sur la promesse républicaine d'émancipation par le savoir. Mon immersion d'observation en école primaire m'a permis de confronter ce projet à la réalité concrète d'une classe : j'y ai mesuré l'exigence de la préparation didactique, la gestion de l'hétérogénéité et l'importance des gestes professionnels.",
+      b4: "Consciente que l'expérience du privé ne remplace pas l'expertise didactique, j'aborde l'année de fonctionnaire stagiaire avec humilité et détermination : je sais pouvoir m'appuyer sur la formation à l'INSPÉ, les conseils des maîtres formateurs et le collectif de l'équipe pédagogique pour affiner mes gestes d'enseignement de la maternelle au CM2, dans une loyauté absolue envers les valeurs de la République et de la laïcité."
+    };
+
+    function initPitchBuilder() {
+      const saved = appState.simDrafts['PITCH_BUILDER_V1']
+        ? JSON.parse(appState.simDrafts['PITCH_BUILDER_V1'])
+        : DEFAULT_PITCH_FIELDS;
+
+      document.getElementById('pitch-b1').value = saved.b1 || DEFAULT_PITCH_FIELDS.b1;
+      document.getElementById('pitch-star1').value = saved.star1 || DEFAULT_PITCH_FIELDS.star1;
+      document.getElementById('pitch-star2').value = saved.star2 || DEFAULT_PITCH_FIELDS.star2;
+      document.getElementById('pitch-star3').value = saved.star3 || DEFAULT_PITCH_FIELDS.star3;
+      document.getElementById('pitch-b3').value = saved.b3 || DEFAULT_PITCH_FIELDS.b3;
+      document.getElementById('pitch-b4').value = saved.b4 || DEFAULT_PITCH_FIELDS.b4;
+
+      if (appState.simDrafts['PITCH_FINAL_SCRIPT']) {
+        document.getElementById('pitch-final-script').value = appState.simDrafts['PITCH_FINAL_SCRIPT'];
+        updatePitchWordCount();
+      } else {
+        generatePitchFromBuilder();
+      }
+      updatePitchClockUI();
+    }
+
+    function savePitchFields() {
+      const obj = {
+        b1: document.getElementById('pitch-b1').value,
+        star1: document.getElementById('pitch-star1').value,
+        star2: document.getElementById('pitch-star2').value,
+        star3: document.getElementById('pitch-star3').value,
+        b3: document.getElementById('pitch-b3').value,
+        b4: document.getElementById('pitch-b4').value
+      };
+      appState.simDrafts['PITCH_BUILDER_V1'] = JSON.stringify(obj);
+      saveAppState();
+    }
+
+    function generatePitchFromBuilder() {
+      savePitchFields();
+      const b1 = document.getElementById('pitch-b1').value.trim();
+      const s1 = document.getElementById('pitch-star1').value.trim();
+      const s2 = document.getElementById('pitch-star2').value.trim();
+      const s3 = document.getElementById('pitch-star3').value.trim();
+      const b3 = document.getElementById('pitch-b3').value.trim();
+      const b4 = document.getElementById('pitch-b4').value.trim();
+
+      const full = `[0'00 – 0'45 • ACCROCHE & FIL CONDUCTEUR]\n${b1}\n\n[0'45 – 2'15 • 3 COMPÉTENCES TRANSFÉRABLES (STAR ➔ RÉFÉRENTIEL PE)]\n${s1}\n\n${s2}\n\n${s3}\n\n[2'15 – 3'45 • SENS DU SERVICE PUBLIC & IMMERSION TERRAIN]\n${b3}\n\n[3'45 – 5'00 • POSTURE DE FONCTIONNAIRE STAGIAIRE]\n${b4}`;
+      document.getElementById('pitch-final-script').value = full;
+      appState.simDrafts['PITCH_FINAL_SCRIPT'] = full;
+      updatePitchWordCount();
+      saveAppState();
+    }
+
+    function savePitchFinalScript() {
+      appState.simDrafts['PITCH_FINAL_SCRIPT'] = document.getElementById('pitch-final-script').value;
+      updatePitchWordCount();
+      saveAppState();
+    }
+
+    function updatePitchWordCount() {
+      const raw = document.getElementById('pitch-final-script').value.replace(/\[.*?\]/g, '').trim();
+      const words = raw ? raw.split(/\s+/).length : 0;
+      const el = document.getElementById('pitch-total-words');
+      el.textContent = `${words} mots (Cible : 450–500)`;
+      el.className = (words >= 420 && words <= 520)
+        ? 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900'
+        : 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900';
+    }
+
+    function updatePitchClockUI() {
+      const m = Math.floor(pitchSecElapsed / 60);
+      const s = pitchSecElapsed % 60;
+      document.getElementById('pitch-clock').textContent =
+        `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} / 05:00`;
+
+      let activeStep = 1;
+      let label = "Bloc 1 : Accroche (0'00–0'45)";
+      if (pitchSecElapsed >= 45 && pitchSecElapsed < 135) {
+        activeStep = 2;
+        label = "Bloc 2 : 3 Compétences STAR (0'45–2'15)";
+      } else if (pitchSecElapsed >= 135 && pitchSecElapsed < 225) {
+        activeStep = 3;
+        label = "Bloc 3 : Service Public & Immersion (2'15–3'45)";
+      } else if (pitchSecElapsed >= 225) {
+        activeStep = 4;
+        label = "Bloc 4 : Fonctionnaire Stagiaire (3'45–5'00)";
+      }
+      document.getElementById('pitch-phase-badge').textContent = label;
+
+      [1, 2, 3, 4].forEach(st => {
+        const el = document.getElementById(`p-step-${st}`);
+        if (st === activeStep) {
+          el.className = 'p-1.5 rounded-lg bg-amber-300 text-stone-950 font-extrabold';
+        } else {
+          el.className = 'p-1.5 rounded-lg bg-white/10 text-stone-200';
+        }
+      });
+    }
+
+    function startPitchClock() {
+      if (pitchTimerId) return;
+      pitchTimerId = setInterval(() => {
+        if (pitchSecElapsed < 300) {
+          pitchSecElapsed++;
+          updatePitchClockUI();
+        } else {
+          pausePitchClock();
+          alert('⏱️ 5 minutes écoulées ! Fin réglementaire du Pitch de présentation.');
+        }
+      }, 1000);
+    }
+
+    function pausePitchClock() {
+      if (pitchTimerId) {
+        clearInterval(pitchTimerId);
+        pitchTimerId = null;
+      }
+    }
+
+    function resetPitchClock() {
+      pausePitchClock();
+      pitchSecElapsed = 0;
+      updatePitchClockUI();
+    }
+
+    // --- INITIALISATION ---
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      refreshCountdown();
+      setInterval(refreshCountdown, 30000);
+      switchTab('dashboard');
+      filterFiches('ALL');
+      renderAnnalesTab();
+      switchPracticeMode('fc');
+      setTrainingSubj('ALL');
+      switchSimModule('sujets');
+      renderDashboard();
+      renderChronologie();
+      selectSimSubject(0);
+      renderCasPratiques();
+      initPitchBuilder();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

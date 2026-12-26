@@ -1,0 +1,20 @@
+{
+  "name": "CRPE 2027 Coaching",
+  "short_name": "CRPE 2027",
+  "description": "L'Atelier de Préparation au CRPE 2027 (3e Concours • Cycle 4)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#14532D",
+  "background_color": "#FAF7F2",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

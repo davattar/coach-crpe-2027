@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#14532D"/>
+  <rect x="28" y="28" width="456" height="456" rx="90" fill="none" stroke="#86EFAC" stroke-opacity="0.28" stroke-width="6"/>
+  <text x="256" y="248" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="136" fill="#FAF7F2" letter-spacing="4">CRPE</text>
+  <rect x="144" y="278" width="224" height="4" rx="2" fill="#86EFAC" fill-opacity="0.7"/>
+  <text x="256" y="346" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-weight="700" font-size="64" fill="#BBF7D0" letter-spacing="8">2027</text>
+</svg>
