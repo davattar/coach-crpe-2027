@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CRPE 2027 — L'Atelier de Préparation (3e Concours • Cycle 4)</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -124,13 +124,46 @@
       background-color: #F7F4EC !important;
     }
 
+    /* Optimisations iPhone / Safari iOS */
+    html, body {
+      overflow-x: clip;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+
+      #fiche-reader table {
+        display: block !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        white-space: normal !important;
+      }
+
+      #fiche-reader table th,
+      #fiche-reader table td {
+        padding: 10px 12px !important;
+        font-size: 0.85rem !important;
+      }
+
+      main {
+        padding-bottom: max(2.5rem, env(safe-area-inset-bottom)) !important;
+      }
+    }
+
     /* Mode grande taille de lecture */
     .reader-lg .fiche-point-body {
       font-size: 1.1rem !important;
       line-height: 1.9 !important;
     }
 
-    /* Flashcards 3D */
+    /* Perspective 3D Flashcards */
     .perspective-1000 { perspective: 1400px; }
     .preserve-3d {
       transform-style: preserve-3d;
@@ -179,7 +212,7 @@
         </div>
 
         <!-- Compte à rebours raffiné -->
-        <div class="flex items-center gap-3 bg-white border border-[#E6E0D4] rounded-2xl px-4 py-2 shadow-2xs self-start md:self-auto">
+        <div class="hidden sm:flex items-center gap-3 bg-white border border-[#E6E0D4] rounded-2xl px-4 py-2 shadow-2xs self-start md:self-auto">
           <div class="pr-2 border-r border-stone-200">
             <div class="text-[10px] uppercase tracking-wider font-extrabold text-stone-400">Écrits officiels</div>
             <div class="text-xs font-extrabold text-[#14532D]">30 & 31 Mars 2027</div>
@@ -373,7 +406,7 @@
 
       <!-- Grille Sommaire Latéral + Page de Lecture -->
       <div id="fiches-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <aside id="fiches-sidebar-wrap" class="lg:col-span-4 lg:sticky lg:top-32 max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 space-y-2.5">
+        <aside id="fiches-sidebar-wrap" class="lg:col-span-4 lg:sticky lg:top-32 max-h-56 lg:max-h-[calc(100vh-9rem)] overflow-y-auto pr-1 space-y-2.5">
           <div id="fiches-sidebar" class="space-y-2.5"></div>
         </aside>
 
@@ -1182,6 +1215,11 @@
     function selectFiche(id) {
       appState.activeFicheId = id;
       renderFichesTab();
+      if (window.innerWidth < 1024) {
+        setTimeout(() => {
+          document.getElementById('fiche-reader')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 40);
+      }
     }
 
     function setFicheStatus(id, status) {
